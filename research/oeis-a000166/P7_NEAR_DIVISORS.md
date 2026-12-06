@@ -48,4 +48,4 @@ python scripts/p7_candidates.py --limit 200 --out data/p7_candidates.json
 - 近因子条件对 \(1<v\le200\) 的 66 个奇数候选（\(3\nmid v\)）均排除。比如 \(v=5\) 时 \(M=33744\)、\(t\equiv22560\pmod M\)，\(j=0,1,2\) 都失败。
 - 用真正的平方根判据重跑 L11，67 个候选中 L11 单独通过 48 个，L10/L11 联合仍通过 43 个。旧脚本使用 Jacobi 符号，在 \(v=529\) 时会误收：\(N\equiv431\pmod{529}\)，而 \(431\equiv17\pmod{23}\)、\(17^{11}\equiv-1\pmod{23}\)。
 
-下一步是从失序数递推约束 \(\lfloor\sqrt{N}\rfloor\bmod M\)，或从 \(D_{n-3}\) 找到可加入 \(M\) 的显式因子。任何全称排除都还需要证明。
+后续已从 \(D_{n-3}/(n-4)\) 提取额外显式因子，并将扫描推到 \(v\le1000\)。五幂家族的指数同余排除、固定模数的局限及扩大模数的证明见 [P7_FIVE_POWERS.md](P7_FIVE_POWERS.md)。

@@ -1,0 +1,51 @@
+{
+  "limit": 3125,
+  "tested_v": 5,
+  "first_case": {
+    "v": 5,
+    "modulus": 11844144,
+    "floor_sqrt_N_mod_modulus": 7041312,
+    "surviving_offsets": [],
+    "base_surviving_offsets": []
+  },
+  "survivor_count": 0,
+  "survivors": [],
+  "cases": [
+    {
+      "v": 5,
+      "modulus": 11844144,
+      "floor_sqrt_N_mod_modulus": 7041312,
+      "surviving_offsets": [],
+      "base_surviving_offsets": []
+    },
+    {
+      "v": 25,
+      "modulus": 55415754549792,
+      "floor_sqrt_N_mod_modulus": 25992663738426,
+      "surviving_offsets": [],
+      "base_surviving_offsets": []
+    },
+    {
+      "v": 125,
+      "modulus": 1004154784699248,
+      "floor_sqrt_N_mod_modulus": 218533253414592,
+      "surviving_offsets": [],
+      "base_surviving_offsets": []
+    },
+    {
+      "v": 625,
+      "modulus": 133975997314355566656,
+      "floor_sqrt_N_mod_modulus": 88498592673841619510,
+      "surviving_offsets": [],
+      "base_surviving_offsets": []
+    },
+    {
+      "v": 3125,
+      "modulus": 2696877069282528596191728,
+      "floor_sqrt_N_mod_modulus": 150802587731365718191152,
+      "surviving_offsets": [],
+      "base_surviving_offsets": []
+    }
+  ],
+  "base_survivors": []
+}

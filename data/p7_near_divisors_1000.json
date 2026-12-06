@@ -1,0 +1,14 @@
+{
+  "limit": 1000,
+  "tested_v": 332,
+  "first_case": {
+    "v": 5,
+    "modulus": 11844144,
+    "floor_sqrt_N_mod_modulus": 7041312,
+    "surviving_offsets": [],
+    "base_surviving_offsets": []
+  },
+  "survivor_count": 0,
+  "survivors": [],
+  "base_survivors": []
+}
