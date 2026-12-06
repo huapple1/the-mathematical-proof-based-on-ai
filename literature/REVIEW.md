@@ -28,7 +28,7 @@ q = 1 ⇔ p² | D_{p²-2} ⇔ −2 是坏素数 p 的高提升类 ⇔ 平方支�
 
 ### 1. Petojević, "On Kurepa's hypothesis for the left factorial", Filomat 12 (1998), 29–37
 
-来源：搜索摘要（PDF 正在本地下载，尚未完成全文核对）。
+来源：搜索摘要。**PDF 已下载到 `literature/petojevic1998.pdf`（1.3 MB），但它是扫描版且本机无 OCR 引擎（PaddleOCR/Tesseract），无法提取文字，全文尚未核对。以下仅依据搜索摘要，引用前必须人工阅读原 PDF。**
 
 论文定义了 u_{n,m}(x) = u_m^(n)(0)，并证明以下命题彼此等价，且都等价于 Kurepa 猜想（K. H.）：
 
