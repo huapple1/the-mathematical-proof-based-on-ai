@@ -163,3 +163,33 @@ p\mid w\iff q=1.
 - `open-prs.json`：开放 PR；
 - `miska.html`：Miska 论文；
 - `CHARTER.md`：项目章程。
+
+## 2026-12-06 更新：文献审查与计算证据
+
+### 文献审查（详见 `literature/REVIEW.md`）
+
+- **P4 无直接现成证明。** 保持 OPEN，不能当引用定理。
+- Petojević (1998, Filomat) 证明了一族与 Kurepa 猜想等价的条件，含
+  `u_{p+1,2} ≢ p+1 (mod p²)`，形式与 P4 相似但下标不同；需读全文确认
+  `u_{n,2}` 与 `K(n)` 关系。PDF 下载中。
+- Miska (2016) 的集合 B（坏素数）与本项目定义一致，证 B 无限，
+  但无二阶 Kurepa 商排除结果。
+- OEIS A003422：Kurepa 猜想仍开放，2004 证明于 2011 撤回。
+- Miska 特殊素数 2633 不是坏素数（K ≡ 1517 mod 2633），不构成本项目反例。
+
+### 计算证据（COMP，非证明）
+
+脚本全部在仓库 `scripts/`，数据输出在 `data/`，可复现：
+
+| 脚本 | 结果 | 数据文件 |
+|---|---|---|
+| `bad_primes.py --limit 20000` | 2262 个素数中坏素数仅 3、11；q=1 仅 p=3 | `data/bad_primes.json` |
+| `lifting.py --limit 20000` | 等价式 q=1 ⇔ p²\|D_{p²−2} 全部成立；p=11 时 q=2、D₁₁₉≡110 mod 121 | `data/lifting.json` |
+| `offset_sieve.py --samples 5000` | 8 个偏移筛后 1212 → 27 存活，证实有限筛不能闭合 H1 | `data/offset_sieve.json` |
+
+### 环境状态
+
+- 本地仓库已 clone：`the-mathematical-proof-based-on-ai/`，remote 走 gh-proxy，push 已验证。
+- elan 4.5.0 已装（`~/.elan/bin/`），但 Lean 工具链 v4.36.0（587 MB）因网络限速未下载完成；
+  `lean`/`lake` 暂不可用。计算脚本用纯 Python，不依赖 Lean。
+- git 全局已配 `url."https://gh-proxy.com/https://github.com/".insteadOf "https://github.com/"`。

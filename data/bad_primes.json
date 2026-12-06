@@ -1,0 +1,23 @@
+{
+  "limit": 20000,
+  "prime_count": 2262,
+  "bad_primes": [
+    {
+      "p": 3,
+      "K_mod_p": 1,
+      "q": 1,
+      "q_equals_1": true
+    },
+    {
+      "p": 11,
+      "K_mod_p": 1,
+      "q": 2,
+      "q_equals_1": false
+    }
+  ],
+  "count": 2,
+  "q1_exceptions": [
+    3
+  ],
+  "note": "P4 asserts q1_exceptions is empty for p > 3; p=3 is known."
+}

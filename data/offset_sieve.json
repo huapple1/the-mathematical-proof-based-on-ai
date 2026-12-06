@@ -1,0 +1,40 @@
+{
+  "method": "offset Jacobi sieve, direct symbol (no reciprocity shortcut)",
+  "offsets": [
+    5,
+    7,
+    9,
+    11,
+    15,
+    17,
+    21,
+    23
+  ],
+  "reciprocity_conditions": {
+    "5": "Jac(3v^2-4, 11) = 1",
+    "7": "Jac(v^2-2, 103) = 1",
+    "9": "Jac(3v^2-8, 11) * Jac(3v^2-8, 37) * Jac(3v^2-8, 41) = -1",
+    "11": "Jac(3v^2-10, 5) * Jac(3v^2-10, 1468457) = 1",
+    "15": "Jac(3v^2-14, 7) * Jac(3v^2-14, 34361893981) = -1",
+    "17": "Jac(3v^2-16, 17713) * Jac(3v^2-16, 461702183) = 1",
+    "21": "Jac(q21, 5)*Jac(q21, 13)*Jac(q21, 149837)*Jac(q21, 482455223267) = 1",
+    "23": "-Jac(q23, 47)*Jac(q23, 101)*Jac(q23, 166349)*Jac(q23, 141199)*Jac(q23, 352463) = 1"
+  },
+  "sample_range": [
+    1,
+    10000
+  ],
+  "counts": {
+    "base": 1212,
+    "after_m5": 1212,
+    "after_m7": 1212,
+    "after_m9": 618,
+    "after_m11": 369,
+    "after_m15": 195,
+    "after_m17": 97,
+    "after_m21": 61,
+    "after_m23": 27
+  },
+  "final_survivor_count": 27,
+  "note": "Nonzero survivors confirm finite fixed-offset sieve cannot close H1."
+}

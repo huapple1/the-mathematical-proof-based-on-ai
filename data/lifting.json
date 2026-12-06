@@ -1,0 +1,38 @@
+{
+  "limit": 20000,
+  "bad_prime_rows": [
+    {
+      "p": 3,
+      "q": 1,
+      "K_mod_p2": 4,
+      "D_pm1_minus_1_over_p": null,
+      "D_p2m2_mod_p2": 0,
+      "D_p2m2_over_p_mod_p": 0,
+      "equivalence_holds": true,
+      "v_p_D_p2m2": null
+    },
+    {
+      "p": 11,
+      "q": 2,
+      "K_mod_p2": 23,
+      "D_pm1_minus_1_over_p": null,
+      "D_p2m2_mod_p2": 110,
+      "D_p2m2_over_p_mod_p": 10,
+      "equivalence_holds": true,
+      "v_p_D_p2m2": 1
+    }
+  ],
+  "equivalence_all_hold": true,
+  "q1_exceptions": [
+    3
+  ],
+  "known_special_lifting_primes": [
+    {
+      "p": 2633,
+      "K_mod_p": 1517,
+      "is_bad": false,
+      "K_mod_p2": 1533923
+    }
+  ],
+  "note": "q=1 <=> p^2 | D_{p^2-2}. p=3 is the known q=1 case; P4 excludes p>3."
+}
