@@ -1,0 +1,438 @@
+[
+  {
+    "seed": 93,
+    "period": 53,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      107,
+      5407,
+      9859,
+      1067951,
+      1725469,
+      4505107,
+      9269807
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 59,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      709,
+      827,
+      1063,
+      3659,
+      109741,
+      198241,
+      241429,
+      347629
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 61,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      367,
+      8419,
+      9029,
+      17203,
+      38431,
+      166409,
+      1248061,
+      1509019
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 67,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      269,
+      1609,
+      26399,
+      760183,
+      7290271
+    ],
+    "remaining_nonzero": [
+      16,
+      57
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 71,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      569,
+      4261,
+      44021
+    ],
+    "remaining_nonzero": [
+      8,
+      10,
+      12,
+      14,
+      18,
+      23,
+      24,
+      26,
+      39,
+      42,
+      46,
+      47,
+      48,
+      53,
+      59,
+      63,
+      64,
+      65
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 73,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      439,
+      49787,
+      122203,
+      239879,
+      429241,
+      950461,
+      2183431,
+      4344961,
+      4853479,
+      5729041
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 79,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      1423,
+      12799,
+      29389,
+      53089,
+      440821,
+      657439,
+      2875127
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 83,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      167,
+      499,
+      5147,
+      12451,
+      15439,
+      169321,
+      231571,
+      2305409
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 89,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      179,
+      1069,
+      5519,
+      448027,
+      1133149,
+      1652731,
+      1688509,
+      9807089
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 97,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      389,
+      8731,
+      18043,
+      29683,
+      261707,
+      264811,
+      547663,
+      1262941
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 101,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      607,
+      6263,
+      18787,
+      24847
+    ],
+    "remaining_nonzero": [
+      5,
+      13,
+      50,
+      61,
+      83
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 103,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      619,
+      3709,
+      28429,
+      1487527,
+      4527469
+    ],
+    "remaining_nonzero": [
+      37,
+      38
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 107,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      643,
+      6421,
+      35311,
+      80251,
+      3482851,
+      3681871
+    ],
+    "remaining_nonzero": [
+      16,
+      58
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 109,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      1091,
+      19403,
+      33791,
+      378449,
+      1007161,
+      1528399
+    ],
+    "remaining_nonzero": [
+      34,
+      37,
+      94
+    ]
+  },
+  {
+    "seed": 93,
+    "period": 113,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      227,
+      2939,
+      6329,
+      7459,
+      18307,
+      21019,
+      129499,
+      308491,
+      1387189,
+      4392763
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 127,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      509,
+      2287,
+      15749,
+      23623,
+      70867,
+      1653541,
+      2735581,
+      6708649
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 4929,
+    "period": 67,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      269,
+      1609,
+      7103,
+      26399,
+      28409,
+      149143,
+      220163,
+      760183,
+      1022689,
+      7290271
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 7347,
+    "period": 71,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      569,
+      4261,
+      44021,
+      347759,
+      1346161,
+      1750009,
+      2086549,
+      3477581
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 11811,
+    "period": 101,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      607,
+      6263,
+      18787,
+      24847,
+      76963,
+      256541,
+      1154431
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 7347,
+    "period": 103,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      619,
+      3709,
+      28429,
+      48823,
+      1008989,
+      1487527,
+      4527469
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 11811,
+    "period": 107,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      643,
+      6421,
+      27179,
+      35311,
+      80251,
+      815341,
+      842519,
+      3482851,
+      3681871,
+      5055109
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 7347,
+    "period": 109,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      1091,
+      19403,
+      33791,
+      258331,
+      378449,
+      1007161,
+      1528399,
+      1601647,
+      2066641,
+      3099961
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 558,
+    "period": 191,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      383,
+      2293,
+      22921,
+      32089,
+      35527,
+      112691,
+      1053557,
+      1113149
+    ],
+    "remaining_nonzero": [
+      77
+    ]
+  },
+  {
+    "seed": 465,
+    "period": 191,
+    "prime_limit": 10000000,
+    "admissible_primes": [
+      383,
+      3821,
+      22921,
+      32089,
+      35527,
+      40111,
+      57301,
+      112691,
+      284591,
+      355261,
+      519521,
+      565361,
+      1113149,
+      2249981,
+      7460461,
+      7934141,
+      8938801
+    ],
+    "remaining_nonzero": []
+  },
+  {
+    "seed": 93,
+    "period": 67,
+    "prime_limit": 1000000000,
+    "admissible_primes": [
+      269,
+      1609,
+      26399,
+      760183,
+      7290271
+    ],
+    "remaining_nonzero": [
+      16,
+      57
+    ]
+  }
+]
