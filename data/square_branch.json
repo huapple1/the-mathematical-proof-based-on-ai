@@ -1,0 +1,21 @@
+{
+  "limit": 100000,
+  "counts": {
+    "even_indices": 49998,
+    "n_mod_8_pass": 24999,
+    "n_minus_3_pass": 12034,
+    "squarefree_support_pass": 62
+  },
+  "squarefree_groups": {
+    "11": {
+      "tested": 24,
+      "v_divisible_by_3": 8
+    },
+    "3": {
+      "tested": 38,
+      "v_divisible_by_3": 13
+    }
+  },
+  "near_survivors": [],
+  "square_indices": []
+}
