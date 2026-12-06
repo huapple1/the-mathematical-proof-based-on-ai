@@ -80,4 +80,4 @@ python scripts/p7_near_divisors.py --gmp --expanded-modulus --five-powers --limi
 - 一般扫描测试了 \(1<v\le1000\) 内的 332 个候选，原模数和扩大模数的存活数均为零。数据见 [p7_near_divisors_1000.json](../../data/p7_near_divisors_1000.json)。
 - 五幂扫描覆盖 \(k=1,2,3,4,5\)。原模数和扩大模数都排除了这五个指数。每个指数的模数、平方根余数及存活偏移见 [p7_five_powers.json](../../data/p7_five_powers.json)。
 
-下一步优先处理模 504 的剩余指数类，用随 \(k\) 变化的模数研究实际的 \(\lfloor\sqrt N\rfloor\) 落点。
+最新进展见 [指数整除证书](P7_EXPONENT_REFINEMENT.md)。模 504 剩余的 40 类已压缩到零类，并进一步逐轮加强了指数的必要整除条件。
