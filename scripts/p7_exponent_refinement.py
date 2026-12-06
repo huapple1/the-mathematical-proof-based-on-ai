@@ -3,7 +3,9 @@
 import argparse
 import json
 from math import isqrt
+from os import fdopen
 from pathlib import Path
+from tempfile import mkstemp
 
 from bad_primes import primes_upto
 from common import D_mod
@@ -28,16 +30,16 @@ def nonresidue_classes(prime, power, classes):
     return sorted(excluded)
 
 
-def refine_divisor(divisor, primes):
+def refine_divisor(divisor, primes, multipliers=MULTIPLIERS):
     """Find one multiplier for which every nonzero class has a witness."""
-    remaining = {r: set(range(1, r)) for r in MULTIPLIERS}
-    witnesses = {r: [] for r in MULTIPLIERS}
+    remaining = {r: set(range(1, r)) for r in multipliers}
+    witnesses = {r: [] for r in multipliers}
 
     for prime in primes:
         power = pow(25, divisor, prime)
         if power <= 1:
             continue
-        for multiplier in MULTIPLIERS:
+        for multiplier in multipliers:
             if pow(power, multiplier, prime) != 1:
                 continue
             excluded = nonresidue_classes(prime, power, remaining[multiplier])
@@ -46,11 +48,10 @@ def refine_divisor(divisor, primes):
                 remaining[multiplier].difference_update(excluded)
             if not remaining[multiplier]:
                 return {"divisor": divisor, "multiplier": multiplier, "witnesses": witnesses[multiplier]}
-            break  # A nontrivial power cannot have two distinct prime orders.
     return None
 
 
-def refinement_certificate(prime_limit):
+def refinement_certificate(prime_limit, multipliers=MULTIPLIERS):
     base = certificate()
     period = base["period"]
     remaining = set(base["remaining"])
@@ -68,23 +69,27 @@ def refinement_certificate(prime_limit):
     primes = [p for p in primes_upto(prime_limit) if p > 2 and p != 5]
     divisor = period
     refinements = []
-    while step := refine_divisor(divisor, primes):
+    while step := refine_divisor(divisor, primes, multipliers):
         refinements.append(step)
         divisor *= step["multiplier"]
     return {
         "base_period": period,
         "base_refinement": base_refinement,
         "prime_limit_for_lifts": prime_limit,
-        "searched_multipliers": MULTIPLIERS,
+        "searched_multipliers": multipliers,
         "refinements": refinements,
         "necessary_divisor": divisor,
     }
 
 
+def is_prime(value):
+    return value >= 2 and all(value % i for i in range(2, isqrt(value) + 1))
+
+
 def verify_witnesses(witnesses, step, period, remaining):
     for row in witnesses:
         prime = row["prime"]
-        if prime < 3 or any(prime % i == 0 for i in range(2, isqrt(prime) + 1)):
+        if prime == 2 or not is_prime(prime):
             raise ValueError(f"Invalid witness prime: {prime}")
         if pow(25, step * period, prime) != 1:
             raise ValueError(f"Wrong period for witness prime {prime}")
@@ -122,17 +127,53 @@ def verify_refinement(data):
     return divisor
 
 
+def extend_certificate(data, prime_limit, multipliers):
+    divisor = verify_refinement(data)
+    primes = (p for p in primes_upto(prime_limit) if p > 2 and p != 5)
+    step = refine_divisor(divisor, primes, multipliers)
+    if step is None:
+        raise ValueError(f"No full cover up to prime {prime_limit} for multipliers {multipliers}")
+    step["search"] = {"prime_limit": prime_limit, "multipliers": multipliers}
+    return {**data, "refinements": [*data["refinements"], step],
+            "necessary_divisor": divisor * step["multiplier"]}
+
+
+def write_certificate(path, result):
+    descriptor, temporary = mkstemp(dir=path.parent)
+    temporary = Path(temporary)
+    try:
+        with fdopen(descriptor, "w", encoding="utf-8") as stream:
+            stream.write(result + "\n")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prime-limit", type=int, default=1000000)
+    parser.add_argument("--multipliers", type=int, nargs="+", default=MULTIPLIERS,
+                        help="distinct integer multipliers greater than 1 to search")
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--verify", type=Path, help="check an existing certificate without searching")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", type=Path, help="check an existing certificate without searching")
+    mode.add_argument("--extend", type=Path, help="verify a certificate and append one complete cover")
     args = parser.parse_args()
     if args.verify:
         divisor = verify_refinement(json.loads(args.verify.read_text(encoding="utf-8")))
         print(f"Verified necessary divisor: {divisor}")
     else:
-        result = json.dumps(refinement_certificate(args.prime_limit), indent=2)
+        if len(set(args.multipliers)) != len(args.multipliers) or min(args.multipliers) <= 1:
+            parser.error("--multipliers must contain distinct integers greater than 1")
+        if args.extend:
+            try:
+                data = extend_certificate(json.loads(args.extend.read_text(encoding="utf-8")),
+                                          args.prime_limit, args.multipliers)
+            except ValueError as error:
+                parser.exit(1, f"{error}\n")
+        else:
+            data = refinement_certificate(args.prime_limit, args.multipliers)
+        result = json.dumps(data, indent=2)
         print(result)
         if args.out:
-            args.out.write_text(result + "\n", encoding="utf-8")
+            write_certificate(args.out, result)
