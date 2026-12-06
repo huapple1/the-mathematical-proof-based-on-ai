@@ -2,7 +2,7 @@
   "limit": 200,
   "tested_v": 67,
   "L10_pass": 61,
-  "L11_pass": 43,
+  "L11_pass": 48,
   "L10_L11_survivors": [
     1,
     5,
@@ -97,5 +97,5 @@
       "L14_gcd_is_square": false
     }
   ],
-  "note": "Survivors are necessary-condition candidates, not square solutions. L10-L12 are proved on paper; L14 is conjectural."
+  "note": "L11 is checked by finding a square root modulo v. L14 failures among survivors refute implication from the filters only."
 }

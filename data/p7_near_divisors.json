@@ -1,0 +1,12 @@
+{
+  "limit": 200,
+  "tested_v": 66,
+  "first_case": {
+    "v": 5,
+    "modulus": 33744,
+    "floor_sqrt_N_mod_modulus": 22560,
+    "surviving_offsets": []
+  },
+  "survivor_count": 0,
+  "survivors": []
+}

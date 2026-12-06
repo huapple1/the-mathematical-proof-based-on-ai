@@ -5,10 +5,11 @@ Necessary conditions under the square-branch assumptions and g = 1:
   L10: gcd(v, m) = 1, where m = D_{n-3}/3.
   L11: 2*a*b*m is a square modulo v.
   L12: for every prime p | v, Legendre(2*a*b*m, p) = 1.
-  L14 (conjectural): gcd(m, a*b) is a perfect square.
+  L14 (proposed): gcd(m, a*b) is a perfect square.
 
 This script does NOT assume D_n is a square; it treats L10-L12 as filters:
-any v failing them cannot occur in the square branch with g = 1.
+any v failing them cannot occur in the square branch with g = 1. Failures of
+L14 on surviving inputs show that it does not follow from these filters.
 
 Usage:
     python3 scripts/p7_candidates.py --limit 200
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import D_mod, jacobi  # noqa: E402
+from common import D_mod  # noqa: E402
 
 
 def is_square(x):
@@ -51,7 +52,7 @@ def main():
 
         # 2abm modulo v.
         t = (2 * ab % v) * (m_mod_v % v) % v if v > 1 else 0
-        l11 = (v == 1) or (jacobi(t, v) == 1)
+        l11 = any(x * x % v == t for x in range(v))
 
         # gcd(m, ab), again via a residue.
         D_mod_3ab = D_mod(n - 3, 3 * ab)
@@ -80,8 +81,8 @@ def main():
         "L10_L11_survivor_count": len(survivors),
         "L14_fail_count": len(l14_fail),
         "L14_fail_first_20": l14_fail[:20],
-        "note": "Survivors are necessary-condition candidates, not square solutions. "
-                "L10-L12 are proved on paper; L14 is conjectural.",
+        "note": "L11 is checked by finding a square root modulo v. "
+                "L14 failures among survivors refute implication from the filters only.",
     }
     text = json.dumps(result, indent=2)
     print(text)

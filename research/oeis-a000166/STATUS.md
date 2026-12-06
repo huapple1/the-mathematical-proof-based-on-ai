@@ -204,8 +204,17 @@ p\mid w\iff q=1.
 | L11 | g=1 ⇒ 2abm 是模 v 的二次剩余 | PAPER，初等已证 |
 | L12 | g=1 ⇒ 对每个 p\|v，Legendre(2abm/p)=1 | PAPER，L11 推论 |
 | L13 | g=1 ⇒ sf(2abm) 的 Jacobi 符号 (sf(2abm)/v)=1 | PAPER，L11 推论 |
-| L14 | gcd(m,ab) 为平方 | **DEAD**，v=17,59,107,169 反例 |
-| L15 | L10–L13 联合仅允许 v=1 | OPEN，P7 筛选形式 |
+| L14 | gcd(m,ab) 为平方 | L10–L13 推不出，筛选反例 v=17,59,107,169 |
+| L15 | L10–L13 联合仅允许 v=1 | **DEAD**，反例族 \(v=5^k\)，\(k\ge1\) |
 
 数值结果（`data/p7_candidates.json`）：v≤200 的 67 个候选中，L10/L11 联合通过 43 个，
-排除 35.8%；存活样例含 v=1,5,7,13,17,19,25,…，故有限筛不能单独闭合 P7。
+排除 35.8%。L11 使用实际模平方根检验时单独通过 48 个。P7 的整数因子分配问题仍为 OPEN。
+
+### 平方根附近的因子分配（2026-12-06）
+
+详见 [P7_NEAR_DIVISORS.md](P7_NEAR_DIVISORS.md)。
+
+- **PAPER**：令 \(N=2abm\)、\(M=2ab(v^2-1)\)、\(t=\lfloor\sqrt N\rfloor\)。若 \(D_n\) 为平方，则对某个 \(0\le j\le(v-1)/2\)，有 \(M\mid(t-j)(t-j+v)\)。这一条件也适用于 \(g>1\)。
+- **PAPER**：由 \(\gcd(M,v)=1\)，每个整除 \(M\) 的完整素数幂必须尽数分给近因子对中的一边。允许 \(t\bmod M\) 落入的剩余类比例至多为 \((v+1)/\sqrt M\)。
+- **COMP**：`scripts/p7_near_divisors.py --limit 200` 测试了 66 个 \(1<v\le200\) 的奇数候选（\(3\nmid v\)），均被新条件筛除。数据见 `data/p7_near_divisors.json`。
+- **OPEN**：证明实际的 \(t\bmod M\) 不落入允许类，或找到更强的显式模数。
