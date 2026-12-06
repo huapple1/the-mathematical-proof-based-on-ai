@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from math import isqrt
+from math import gcd, isqrt, lcm
 from os import fdopen
 from pathlib import Path
 from tempfile import mkstemp
@@ -86,22 +86,39 @@ def is_prime(value):
     return value >= 2 and all(value % i for i in range(2, isqrt(value) + 1))
 
 
+def witness_power(prime, step, period):
+    if prime == 2 or not is_prime(prime):
+        raise ValueError(f"Invalid witness prime: {prime}")
+    power = pow(25, step, prime)
+    if pow(power, period, prime) != 1:
+        raise ValueError(f"Wrong period for witness prime {prime}")
+    return power
+
+
 def verify_witnesses(witnesses, step, period, remaining):
     for row in witnesses:
         prime = row["prime"]
-        if prime == 2 or not is_prime(prime):
-            raise ValueError(f"Invalid witness prime: {prime}")
-        if pow(25, step * period, prime) != 1:
-            raise ValueError(f"Wrong period for witness prime {prime}")
+        power = witness_power(prime, step, period)
         excluded = set(row["excluded"])
         if not excluded or not excluded <= remaining:
             raise ValueError(f"Unexpected classes for witness prime {prime}")
         for j in excluded:
-            index = (3 * pow(25, step * j, prime) + 1) % prime
+            index = (3 * pow(power, j, prime) + 1) % prime
             value = (-1) ** index * D_mod(index, prime) % prime
             if pow(value, (prime - 1) // 2, prime) != prime - 1:
                 raise ValueError(f"Class {j} has no nonresidue at prime {prime}")
         remaining.difference_update(excluded)
+
+
+def verify_compact_cover(cover):
+    seed, period, primes = cover["seed"], cover["period"], cover["primes"]
+    if seed < 1 or period < 2 or not primes or len(set(primes)) != len(primes):
+        raise ValueError("Invalid compact cover parameters")
+    remaining = set(range(1, period))
+    for prime in primes:
+        power = witness_power(prime, seed, period)
+        remaining.difference_update(nonresidue_classes(prime, power, remaining))
+    return seed * gcd(period, *remaining)
 
 
 def verify_refinement(data):
@@ -117,22 +134,47 @@ def verify_refinement(data):
         multiplier = row["multiplier"]
         if row["divisor"] != divisor or multiplier <= 1:
             raise ValueError("Broken divisibility chain")
-        remaining = set(range(1, multiplier))
-        verify_witnesses(row["witnesses"], divisor, multiplier, remaining)
-        if remaining:
-            raise ValueError(f"Uncovered classes modulo {divisor * multiplier}")
+        if "cover" in row:
+            cover = row["cover"]
+            forced_divisor = verify_compact_cover(cover)
+            if divisor % cover["seed"] or lcm(divisor, forced_divisor) != divisor * multiplier:
+                raise ValueError(f"Compact cover does not imply multiplier {multiplier} at {divisor}")
+        else:
+            remaining = set(range(1, multiplier))
+            verify_witnesses(row["witnesses"], divisor, multiplier, remaining)
+            if remaining:
+                raise ValueError(f"Uncovered classes modulo {divisor * multiplier}")
         divisor *= multiplier
     if divisor != data["necessary_divisor"]:
         raise ValueError("The reported divisor does not match the chain")
     return divisor
 
 
-def extend_certificate(data, prime_limit, multipliers):
+def compact_primes(seed, period, witnesses):
+    classes = range(1, period)
+    exclusions = {p: set(nonresidue_classes(p, pow(25, seed, p), classes))
+                  for p in (row["prime"] for row in witnesses)}
+    for prime in reversed(list(exclusions)):
+        others = set().union(*(classes for p, classes in exclusions.items() if p != prime))
+        if len(others) == period - 1:
+            del exclusions[prime]
+    return list(exclusions)
+
+
+def extend_certificate(data, prime_limit, multipliers, seed=None):
     divisor = verify_refinement(data)
+    premise = divisor if seed is None else seed
+    if premise < 1 or divisor % premise:
+        raise ValueError("The seed must be a positive divisor of the current necessary divisor")
+    eligible = tuple(r for r in multipliers if divisor % (premise * r))
     primes = (p for p in primes_upto(prime_limit) if p > 2 and p != 5)
-    step = refine_divisor(divisor, primes, multipliers)
+    step = refine_divisor(premise, primes, eligible)
     if step is None:
-        raise ValueError(f"No full cover up to prime {prime_limit} for multipliers {multipliers}")
+        raise ValueError(f"No strengthening cover up to prime {prime_limit} for periods {multipliers}")
+    if seed is not None:
+        period = step["multiplier"]
+        cover = {"seed": seed, "period": period, "primes": compact_primes(seed, period, step["witnesses"])}
+        step = {"divisor": divisor, "multiplier": lcm(divisor, seed * period) // divisor, "cover": cover}
     step["search"] = {"prime_limit": prime_limit, "multipliers": multipliers}
     return {**data, "refinements": [*data["refinements"], step],
             "necessary_divisor": divisor * step["multiplier"]}
@@ -155,10 +197,13 @@ if __name__ == "__main__":
     parser.add_argument("--multipliers", type=int, nargs="+", default=MULTIPLIERS,
                         help="distinct integer multipliers greater than 1 to search")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--seed", type=int, help="search for a reusable cover at a divisor of the current premise")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--verify", type=Path, help="check an existing certificate without searching")
     mode.add_argument("--extend", type=Path, help="verify a certificate and append one complete cover")
     args = parser.parse_args()
+    if args.seed is not None and not args.extend:
+        parser.error("--seed requires --extend")
     if args.verify:
         divisor = verify_refinement(json.loads(args.verify.read_text(encoding="utf-8")))
         print(f"Verified necessary divisor: {divisor}")
@@ -168,7 +213,7 @@ if __name__ == "__main__":
         if args.extend:
             try:
                 data = extend_certificate(json.loads(args.extend.read_text(encoding="utf-8")),
-                                          args.prime_limit, args.multipliers)
+                                          args.prime_limit, args.multipliers, args.seed)
             except ValueError as error:
                 parser.exit(1, f"{error}\n")
         else:

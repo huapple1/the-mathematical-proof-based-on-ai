@@ -58,7 +58,7 @@ L_0=42034950682216845996081698516699349747840000000.
 \boxed{L_1\mid k,\qquad L_1=516L_0=21690034552023892533978156434616864469885440000000.}
 \]
 
-[证书数据](../../data/p7_exponent_refinement.json)保存了 56 轮的全部见证。逐条验证了素数、周期、二次非剩余和余类覆盖。它排除了所有正整数 \(k<L_1\)，以及任何不是 \(L_1\) 倍数的更大指数。仍有无穷多个正倍数需要处理。
+[证书数据](../../data/p7_exponent_refinement.json)的前 56 轮保留了这些见证。逐条验证了素数、周期、二次非剩余和余类覆盖。它排除了所有正整数 \(k<L_1\)，以及任何不是 \(L_1\) 倍数的更大指数。后续三轮与新的下界见 [合数周期压缩证书](P7_COMPOSITE_COVERS.md)。
 
 ## 可复用的覆盖条件（PAPER）
 
@@ -98,4 +98,4 @@ python scripts/p7_exponent_refinement.py --extend p7_reproduced.json --prime-lim
 python scripts/p7_exponent_refinement.py --verify data/p7_exponent_refinement.json
 ```
 
-下一步以 \(L_1\) 为起点，优先研究合数阶 \(31\cdot37\)、\(31\cdot41\)、\(31\cdot47\) 能否组合为更短的可复用证书，并用乘法阶预筛继续寻找新的增长因子。如果能证明存在无限的严格整除链，就能排除每个正整数指数。当前完成的是有限轮覆盖。并行的数学方向是利用失序数的大小或递推来定位实际的 \(\lfloor\sqrt N\rfloor\) 落点，从而将局部根的提升用于近因子区间。
+合数阶 \(31\cdot37\)、\(31\cdot41\)、\(31\cdot47\) 已形成小前提上的可复用证书。最新方向见 [合数周期压缩证书](P7_COMPOSITE_COVERS.md)。并行的数学方向仍是利用失序数的大小或递推来定位实际的 \(\lfloor\sqrt N\rfloor\) 落点，从而将局部根的提升用于近因子区间。
