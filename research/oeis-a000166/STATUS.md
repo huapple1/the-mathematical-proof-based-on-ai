@@ -193,3 +193,19 @@ p\mid w\iff q=1.
 - elan 4.5.0 已装（`~/.elan/bin/`），但 Lean 工具链 v4.36.0（587 MB）因网络限速未下载完成；
   `lean`/`lake` 暂不可用。计算脚本用纯 Python，不依赖 Lean。
 - git 全局已配 `url."https://gh-proxy.com/https://github.com/".insteadOf "https://github.com/"`。
+
+### P7 第一批候选引理（2026-12-06 14:16）
+
+详见 `research/oeis-a000166/P7_CANDIDATES.md`，脚本 `scripts/p7_candidates.py`。
+
+| 编号 | 内容 | 状态 |
+|---|---|---|
+| L10 | g=1 ⇒ gcd(v,m)=1 | PAPER，初等已证 |
+| L11 | g=1 ⇒ 2abm 是模 v 的二次剩余 | PAPER，初等已证 |
+| L12 | g=1 ⇒ 对每个 p\|v，Legendre(2abm/p)=1 | PAPER，L11 推论 |
+| L13 | g=1 ⇒ sf(2abm) 的 Jacobi 符号 (sf(2abm)/v)=1 | PAPER，L11 推论 |
+| L14 | gcd(m,ab) 为平方 | **DEAD**，v=17,59,107,169 反例 |
+| L15 | L10–L13 联合仅允许 v=1 | OPEN，P7 筛选形式 |
+
+数值结果（`data/p7_candidates.json`）：v≤200 的 67 个候选中，L10/L11 联合通过 43 个，
+排除 35.8%；存活样例含 v=1,5,7,13,17,19,25,…，故有限筛不能单独闭合 P7。
