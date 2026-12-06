@@ -71,4 +71,4 @@ python scripts/p7_prime_period_scan.py --seed 93 --periods 53 59 61 67 71 73 79 
   --out data/p7_prime_period_scan.json
 ```
 
-[扫描结果](../../data/p7_prime_period_scan.json) 保存了每项的素数上界、合格辅助素数和未覆盖的非零类。
+[扫描结果](../../data/p7_prime_period_scan.json) 保存了每项的素数上界、合格辅助素数和未覆盖的非零类。后续的四个新周期与前提 \(2232\) 的推导见 [精确乘法阶分组](P7_ORDER_GROUPS.md)。

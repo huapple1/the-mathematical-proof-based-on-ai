@@ -150,13 +150,14 @@ def verify_refinement(data):
     return divisor
 
 
-def compact_primes(seed, period, witnesses):
-    classes = range(1, period)
+def compact_primes(seed, period, witnesses, classes=None):
+    if classes is None:
+        classes = range(1, period)
     exclusions = {p: set(nonresidue_classes(p, pow(25, seed, p), classes))
                   for p in (row["prime"] for row in witnesses)}
     for prime in reversed(list(exclusions)):
-        others = set().union(*(classes for p, classes in exclusions.items() if p != prime))
-        if len(others) == period - 1:
+        others = set().union(*(hits for p, hits in exclusions.items() if p != prime))
+        if len(others) == len(classes):
             del exclusions[prime]
     return list(exclusions)
 
