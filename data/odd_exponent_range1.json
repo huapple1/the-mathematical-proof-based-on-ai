@@ -1,0 +1,61 @@
+{
+  "verified_ell": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "bad_primes_known": [
+    3,
+    11
+  ],
+  "search_bad_primes_up_to": 100000,
+  "rows": [
+    {
+      "ell": 3,
+      "candidate_count": 1,
+      "single_witness": 7,
+      "covers_all": true
+    },
+    {
+      "ell": 5,
+      "candidate_count": 4,
+      "single_witness": 61,
+      "covers_all": true
+    },
+    {
+      "ell": 7,
+      "candidate_count": 8,
+      "single_witness": 211,
+      "covers_all": true
+    },
+    {
+      "ell": 11,
+      "candidate_count": 15,
+      "single_witness": 67,
+      "covers_all": true
+    },
+    {
+      "ell": 13,
+      "candidate_count": 21,
+      "single_witness": 157,
+      "covers_all": true
+    },
+    {
+      "ell": 17,
+      "candidate_count": 33,
+      "single_witness": 953,
+      "covers_all": true
+    },
+    {
+      "ell": 19,
+      "candidate_count": 41,
+      "single_witness": 647,
+      "covers_all": true
+    }
+  ],
+  "note": "Range 1 n<2^ell: n-1 product of bad primes (only 3,11 up to 1e5). One prime q=1 mod ell excludes ALL candidates for each tested ell."
+}
