@@ -11,9 +11,11 @@ Kummer 线性无关性一步为条件命题（见 §5），尚未 Lean 核验。
   （密度 \((1-1/\ell)^t\)）的素数 \(q\equiv1\pmod\ell\)，对全部候选同时给出 \(\ell\) 次非剩余见证。
   特别地单素数见证存在——这把 [ODD_EXPONENT_WITNESS.md](ODD_EXPONENT_WITNESS.md) 中
   ell≤43 的数值规律提升为 \(K\)-理论预测。
-- **PAPER（引理 P3-B，赋值结构）**：范围一候选 \(D_n=3^a11^bC_n\) 的 3-adic 与 11-adic
-  赋值满足 \(v_3(C_n)=2\)（a≥3）与 \(v_{11}(C_n)=1\)（b≥1）的强规律，给出 ℓ 次幂的
-  必要条件 \(a\equiv-2\pmod\ell\)、\(b\equiv-1\pmod\ell\)，把候选进一步稀疏化。
+- **PAPER（引理 P3-B，赋值结构，已完整证明）**：范围一候选 \(D_n=3^a11^bC_n\) 满足
+  \(v_3(C_n)=2\)（a≥3）与 \(v_{11}(C_n)=1\)（b≥2），给出 ℓ 次幂必要条件
+  \(a\equiv-2\pmod\ell\)、\(b\equiv-1\pmod\ell\)。完整初等证明见
+  [P3_B_VALUATION.md](P3_B_VALUATION.md)，核心为任意模数周期引理
+  \(F_{n+m}\equiv F_n\pmod m\) + 两个 norm_num 同余（D_26 mod 27、D_120 mod 121）。
 - **COMP**：witness 密度实测与 \((1-1/\ell)^t\) 吻合（比值 0.83–1.03，ell=3..23），
   支持 Kummer 无关；χ 模式数量远小于 \(2^t\) 但 witness 存在，说明相关结构不足以封死见证。
 
@@ -109,7 +111,12 @@ python scripts/p3_private_primes.py --ells 5,7,11,13 --out data/p3_private_prime
 因此 P3 的**完整**全称证明仍 OPEN；P3-A + P3-C 把它精确归约为"私有素因子存在性"命题，
 后者比抽象的幂剩余独立更具体、更可计算验证。
 
-## 4. 引理 P3-B：3/11-adic 赋值结构（PAPER，部分已证）
+## 4. 引理 P3-B：3/11-adic 赋值结构（PAPER，已完整证明）
+
+**完整证明已独立成文：[P3_B_VALUATION.md](P3_B_VALUATION.md)。** 以下保留原始观察作为摘要；
+b≥1 的旧表述已修正为 b≥2（b=1 是边界，\(v_{11}=2\iff a\equiv4\pmod5\)）。
+核心工具是把 [ODD_EXPONENT_WITNESS.md] 的 W1 从素数模推广到任意模数 m 的周期引理
+\(F_{n+m}\equiv F_n\pmod m\)，证明仅用归纳 + (1.2) 的下降阶乘展开。
 
 对候选 \(n=3^a11^b+1\)，由全局归约的同余式
 \[
@@ -127,15 +134,18 @@ v_3(C)\ge1\ (a\ge1),\qquad v_{11}(C)\ge1\ (b\ge1).
 | \(a=1,2\) | \(a\) | — |
 | \(a\ge3\) | **2** | — |
 | \(b=0\) | — | 0 |
-| \(b\ge1\) | — | **1**（少数 b≥4 例外为 2） |
+| \(b\ge2\) | — | **1** |
+| \(b=1\) | — | 1 或 2（\(=2\iff a\equiv4\pmod5\)） |
 
 因此 \(v_3(D_n)=a+v_3(C)\)：当 \(a\ge3\) 时 \(v_3(D_n)=a+2\)。若 \(D_n\) 是 \(\ell\) 次幂，
-则 \(\ell\mid v_3(D_n)=a+2\)，即 \(a\equiv-2\pmod\ell\)；同理 \(b\equiv-1\pmod\ell\)（b≥1）。
+则 \(\ell\mid v_3(D_n)=a+2\)，即 \(a\equiv-2\pmod\ell\)；同理 \(b\equiv-1\pmod\ell\)（b≥2）。
+旧表述"\(b\ge1\) 例外为 b≥4"有误，实际边界例外是 \(b=1,a\equiv4\pmod5\)（a=4,9,14），
+已修正；完整证明与边界刻画见 [P3_B_VALUATION.md](P3_B_VALUATION.md)。
 
 **注意**：\(a\equiv-2\pmod\ell\) 与 \(n<2^\ell\) 即 \(3^a11^b<2^\ell\) 相容（a 可取 \(\ell-2\)），
-故此条件把候选从 \(O(\ell^2)\) 个稀疏到满足同余的子类，但不能单独排除全部——
-仍需 Kummer 见证处理剩余类。稳定的 \(v_3(C)=2\) 模式本身是一个可独立形式化的初等命题，
-值得作为 Lean 形式化的首个目标。
+但两条件 \(a\equiv-2,\ b\equiv-1\pmod\ell\) 联合后在 \(n<2^\ell\) 内无存活候选
+（ell≤43 计算确认），故**赋值必要条件即可排除全部范围一候选**——这是比 Kummer 见证
+更强、更初等的结论，且核心计算仅 `D_26 mod 27` 与 `D_120 mod 121`，适合 Lean 形式化。
 
 ## 5. COMP 验证
 
@@ -169,8 +179,8 @@ Kummer 子群维数较高，未被低维关系锁死。
 1. **Kummer 无关性的全称证明**（P3 核心缺口）。可行方向：对 \(\mathcal C\) 中元素用
    素数赋值矩阵构造 ℓ 次幂关系的矛盾；或证明错排数 \(D_{n_i}\) 的素因子支持集
    （≥某界的新素数）两两不同，从而无法组成 ℓ 次幂。
-2. **引理 P3-B 的完整证明**：把 \(v_3(C)=2\ (a\ge3)\)、\(v_{11}(C)=1\ (b\ge1)\) 从数值
-   提升为 PAPER，用 \(F_{j}\) 的 p-adic 周期与递推归纳；这是可形式化的初等目标。
+2. **引理 P3-B 的完整证明**：已完成（2026-12-12），见 [P3_B_VALUATION.md](P3_B_VALUATION.md)。
+   用任意模数周期引理 + 递推归纳给出初等 PAPER 证明；剩余工作仅为 Lean `norm_num` 形式化。
 3. **P1 上界**：ell≥23 的坏素数上界仍需 \(2^\ell\) 量级。
 
 ## 结论

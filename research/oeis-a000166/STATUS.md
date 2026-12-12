@@ -328,9 +328,25 @@ p\mid w\iff q=1.
   给出密度 \((1-1/\ell)^t>0\) 的单素数见证。把 ell≤43 的数值规律提升为 K 理论预测。
 - **PAPER（引理 P3-C）**：私有素因子判据——每个候选有独占素因子即可推出 Kummer 无关；
   附 Q→K 的 ℓ 次幂类单射的赋值证明。
-- **PAPER（引理 P3-B）**：\(v_3(C_n)=2\ (a\ge3)\)、\(v_{11}(C_n)=1\ (b\ge1)\) 的
-  赋值结构，给出 ℓ 次幂必要条件 \(a\equiv-2,\ b\equiv-1\pmod\ell\)。
 - **COMP**：私有素因子在 ell=5,7,11,13 全部候选（除 n=4）上验证（试除 p≤2e4，
   剩余两两互素）；witness 密度与 \((1-1/\ell)^t\) 吻合（比值 0.83–1.03）。
-- **开放**：私有素因子存在性的全称证明；引理 P3-B 提升为 PAPER。P3 仍未完全证明，
+- **开放**：私有素因子存在性的全称证明。P3 仍未完全证明，
   但缺口已从模糊的分布猜想收缩为具体的代数独立性命题。
+
+### 引理 P3-B 完整初等证明（2026-12-12）
+
+详见 [P3-B 赋值结构](P3_B_VALUATION.md)。这是本轮最重要进展：P3-B 从数值观察
+**提升为完整 PAPER 证明**，且是全项目最接近机器验证的结果。
+
+- **PAPER（定理 B）**：\(a\ge3\Rightarrow v_3(C_n)=2\)，从而 \(v_3(D_n)=a+2\)。
+  证明链：\(C_n=nD_{n-2}-1\)（偶 n）+ 任意模数周期引理
+  \(F_{n+m}\equiv F_n\pmod m\)（归纳证）\(\Rightarrow C_n\equiv D_{3^a-1}-1\pmod{3^a}\)
+  \(\Rightarrow\) 归约到 `D_26≡10 mod 27`。核心只是 norm_num。
+- **PAPER（定理 C）**：\(b\ge2\Rightarrow v_{11}(C_n)=1\)，从而 \(v_{11}(D_n)=b+1\)；
+  归约到 `D_120≡12 mod 121`。b=1 边界 COMP：\(v_{11}=2\iff a\equiv4\pmod5\)。
+- **PAPER（推论）**：ℓ 次幂必要条件 \(a\equiv-2,\ b\equiv-1\pmod\ell\)；对 ell≤43
+  遍历 \(n<2^\ell\) 满足条件的候选集为空（ell=13 脚本返回 survivors=[]）。
+  这比 Kummer 见证更强、更初等。
+- 脚本 `scripts/p3b_valuation.py`（`--self-check` 全通过），数据 `data/p3b_valuation.json`。
+- **仍开放**：该稀疏化依赖 P1 上界；ell≤19 已确证（p<1e6），ell≥23 需更高坏素数上界。
+  原题 A000166 仍未解决。
