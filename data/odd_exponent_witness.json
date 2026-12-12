@@ -1,0 +1,97 @@
+{
+  "verified_property": "D_{n+2q} == D_n (mod q) for odd prime q",
+  "range": "n < 2^ell, n-1 = 3^a * 11^b (bad primes 3,11)",
+  "rows": [
+    {
+      "ell": 3,
+      "candidate_count": 1,
+      "prime_limit": 300000,
+      "single_witness": 7,
+      "covers_all": true
+    },
+    {
+      "ell": 5,
+      "candidate_count": 4,
+      "prime_limit": 300000,
+      "single_witness": 61,
+      "covers_all": true
+    },
+    {
+      "ell": 7,
+      "candidate_count": 8,
+      "prime_limit": 300000,
+      "single_witness": 211,
+      "covers_all": true
+    },
+    {
+      "ell": 11,
+      "candidate_count": 15,
+      "prime_limit": 300000,
+      "single_witness": 67,
+      "covers_all": true
+    },
+    {
+      "ell": 13,
+      "candidate_count": 21,
+      "prime_limit": 300000,
+      "single_witness": 157,
+      "covers_all": true
+    },
+    {
+      "ell": 17,
+      "candidate_count": 33,
+      "prime_limit": 300000,
+      "single_witness": 953,
+      "covers_all": true
+    },
+    {
+      "ell": 19,
+      "candidate_count": 41,
+      "prime_limit": 300000,
+      "single_witness": 647,
+      "covers_all": true
+    },
+    {
+      "ell": 23,
+      "candidate_count": 58,
+      "prime_limit": 300000,
+      "single_witness": 6947,
+      "covers_all": true
+    },
+    {
+      "ell": 29,
+      "candidate_count": 90,
+      "prime_limit": 300000,
+      "single_witness": 4003,
+      "covers_all": true
+    },
+    {
+      "ell": 31,
+      "candidate_count": 102,
+      "prime_limit": 300000,
+      "single_witness": 14447,
+      "covers_all": true
+    },
+    {
+      "ell": 37,
+      "candidate_count": 141,
+      "prime_limit": 300000,
+      "single_witness": 6661,
+      "covers_all": true
+    },
+    {
+      "ell": 41,
+      "candidate_count": 171,
+      "prime_limit": 300000,
+      "single_witness": 21977,
+      "covers_all": true
+    },
+    {
+      "ell": 43,
+      "candidate_count": 188,
+      "prime_limit": 300000,
+      "single_witness": 153941,
+      "covers_all": true
+    }
+  ]
+}

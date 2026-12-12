@@ -1,0 +1,12 @@
+{
+  "limit": 1000000,
+  "prime_count": 78498,
+  "bad_primes": [
+    3,
+    11
+  ],
+  "count": 2,
+  "workers": 18,
+  "elapsed_seconds": 192.13,
+  "note": "bad prime: K(p)=sum_{r=0}^{p-1} r! == 1 (mod p); P1 range-1 completeness"
+}
