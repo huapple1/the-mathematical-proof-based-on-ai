@@ -88,6 +88,11 @@ witness 均为 \(q\equiv1\pmod\ell\)，最小优先时全部一次覆盖本 ell 
 这把"单素数覆盖"从 ell≤19 推进到 ell≤43，且所需素数不超过 153941。
 注意 witness 不必是最小素数（脚本按素数升序遍历，表中即每个 ell 的最小单素数见证）。
 
+**witness 密度与理论**：详见 [P3 存在性](P3_EXISTENCE.md)。witness 在 \(q\equiv1\pmod\ell\)
+素数中的实测密度与 Chebotarev 直积预测 \((1-1/\ell)^t\) 吻合（ell=3..23 比值 0.83–1.03）。
+注：本文件早期草稿曾用 \((1/\ell)^t\) 作为"全为剩余"概率，那是错误公式，正确预测为
+\((1-1/\ell)^t\)（全部为非剩余）。
+
 ## 3. 为什么 ℓ=23 旧记录是假象
 
 旧脚本 `odd_exponent_range1.py` 对 ell=23 用 `--prime-limit 3000`，返回 None。

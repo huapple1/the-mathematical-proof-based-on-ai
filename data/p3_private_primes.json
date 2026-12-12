@@ -1,0 +1,440 @@
+{
+  "results": [
+    {
+      "ell": 5,
+      "candidate_count": 4,
+      "strip_limit": 20000,
+      "nontrivial_cofactors": 3,
+      "private_cofactors": 3,
+      "all_nontrivial_private": true,
+      "exception_n": [
+        4
+      ],
+      "rows": [
+        {
+          "a": 0,
+          "b": 1,
+          "n": 12,
+          "cofactor_bits": 21,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "n": 4,
+          "cofactor_bits": 1,
+          "gcd_with_others": 1,
+          "private_cofactor": false
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "n": 10,
+          "cofactor_bits": 15,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "n": 28,
+          "cofactor_bits": 53,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        }
+      ]
+    },
+    {
+      "ell": 7,
+      "candidate_count": 8,
+      "strip_limit": 20000,
+      "nontrivial_cofactors": 7,
+      "private_cofactors": 7,
+      "all_nontrivial_private": true,
+      "exception_n": [
+        4
+      ],
+      "rows": [
+        {
+          "a": 0,
+          "b": 1,
+          "n": 12,
+          "cofactor_bits": 21,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "n": 122,
+          "cofactor_bits": 648,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "n": 4,
+          "cofactor_bits": 1,
+          "gcd_with_others": 1,
+          "private_cofactor": false
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "n": 34,
+          "cofactor_bits": 113,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "n": 10,
+          "cofactor_bits": 15,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 1,
+          "n": 100,
+          "cofactor_bits": 504,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "n": 28,
+          "cofactor_bits": 53,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 4,
+          "b": 0,
+          "n": 82,
+          "cofactor_bits": 394,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        }
+      ]
+    },
+    {
+      "ell": 11,
+      "candidate_count": 15,
+      "strip_limit": 20000,
+      "nontrivial_cofactors": 14,
+      "private_cofactors": 14,
+      "all_nontrivial_private": true,
+      "exception_n": [
+        4
+      ],
+      "rows": [
+        {
+          "a": 0,
+          "b": 1,
+          "n": 12,
+          "cofactor_bits": 21,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "n": 122,
+          "cofactor_bits": 648,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "n": 1332,
+          "cofactor_bits": 11895,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "n": 4,
+          "cofactor_bits": 1,
+          "gcd_with_others": 1,
+          "private_cofactor": false
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "n": 34,
+          "cofactor_bits": 113,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "n": 364,
+          "cofactor_bits": 2563,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "n": 10,
+          "cofactor_bits": 15,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 1,
+          "n": 100,
+          "cofactor_bits": 504,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "n": 1090,
+          "cofactor_bits": 9414,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "n": 28,
+          "cofactor_bits": 53,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 1,
+          "n": 298,
+          "cofactor_bits": 2009,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 4,
+          "b": 0,
+          "n": 82,
+          "cofactor_bits": 394,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 4,
+          "b": 1,
+          "n": 892,
+          "cofactor_bits": 7430,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "n": 244,
+          "cofactor_bits": 1566,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 6,
+          "b": 0,
+          "n": 730,
+          "cofactor_bits": 5863,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        }
+      ]
+    },
+    {
+      "ell": 13,
+      "candidate_count": 21,
+      "strip_limit": 20000,
+      "nontrivial_cofactors": 20,
+      "private_cofactors": 20,
+      "all_nontrivial_private": true,
+      "exception_n": [
+        4
+      ],
+      "rows": [
+        {
+          "a": 0,
+          "b": 1,
+          "n": 12,
+          "cofactor_bits": 21,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "n": 122,
+          "cofactor_bits": 648,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "n": 1332,
+          "cofactor_bits": 11895,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "n": 4,
+          "cofactor_bits": 1,
+          "gcd_with_others": 1,
+          "private_cofactor": false
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "n": 34,
+          "cofactor_bits": 113,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "n": 364,
+          "cofactor_bits": 2563,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "n": 3994,
+          "cofactor_bits": 42004,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "n": 10,
+          "cofactor_bits": 15,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 1,
+          "n": 100,
+          "cofactor_bits": 504,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "n": 1090,
+          "cofactor_bits": 9414,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "n": 28,
+          "cofactor_bits": 53,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 1,
+          "n": 298,
+          "cofactor_bits": 2009,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 3,
+          "b": 2,
+          "n": 3268,
+          "cofactor_bits": 33409,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 4,
+          "b": 0,
+          "n": 82,
+          "cofactor_bits": 394,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 4,
+          "b": 1,
+          "n": 892,
+          "cofactor_bits": 7430,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "n": 244,
+          "cofactor_bits": 1566,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 5,
+          "b": 1,
+          "n": 2674,
+          "cofactor_bits": 26554,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 6,
+          "b": 0,
+          "n": 730,
+          "cofactor_bits": 5863,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 6,
+          "b": 1,
+          "n": 8020,
+          "cofactor_bits": 92425,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 7,
+          "b": 0,
+          "n": 2188,
+          "cofactor_bits": 21078,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        },
+        {
+          "a": 8,
+          "b": 0,
+          "n": 6562,
+          "cofactor_bits": 73720,
+          "gcd_with_others": 1,
+          "private_cofactor": true
+        }
+      ]
+    }
+  ]
+}
