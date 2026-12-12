@@ -1,0 +1,294 @@
+{
+  "R2_1_v3_an2_any_n": true,
+  "R2_2_mod9_barrier": true,
+  "R2_1_reduction": true,
+  "D26_mod27": 10,
+  "v3_D26_minus1": 2,
+  "R2_3_a2_lifting": {
+    "D8_minus1_v3": 2,
+    "by_n_mod27": {
+      "10": [
+        4
+      ],
+      "19": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "R2_4_coverage": [
+    {
+      "ell": 3,
+      "range": [
+        8,
+        128
+      ],
+      "residual_count": 0,
+      "residual_sample": [],
+      "top_usage": [
+        [
+          "q=7",
+          40
+        ],
+        [
+          "q=19",
+          27
+        ],
+        [
+          "mod9",
+          26
+        ],
+        [
+          "q=13",
+          20
+        ],
+        [
+          "q=31",
+          6
+        ],
+        [
+          "q=43",
+          1
+        ]
+      ],
+      "bad_class_count_by_q": {
+        "7": 4,
+        "13": 8,
+        "19": 7,
+        "31": 14,
+        "37": 20,
+        "43": 18,
+        "61": 19,
+        "67": 29
+      },
+      "finite_set_cannot_cover": true
+    },
+    {
+      "ell": 5,
+      "range": [
+        32,
+        512
+      ],
+      "residual_count": 0,
+      "residual_sample": [],
+      "top_usage": [
+        [
+          "q=31",
+          169
+        ],
+        [
+          "q=11",
+          135
+        ],
+        [
+          "mod9",
+          107
+        ],
+        [
+          "q=41",
+          43
+        ],
+        [
+          "q=61",
+          22
+        ],
+        [
+          "q=71",
+          3
+        ]
+      ],
+      "bad_class_count_by_q": {
+        "11": 7,
+        "31": 9,
+        "41": 18,
+        "61": 11,
+        "71": 16,
+        "101": 26,
+        "131": 29,
+        "151": 35
+      },
+      "finite_set_cannot_cover": true
+    },
+    {
+      "ell": 7,
+      "range": [
+        128,
+        2048
+      ],
+      "residual_count": 0,
+      "residual_sample": [],
+      "top_usage": [
+        [
+          "q=29",
+          1236
+        ],
+        [
+          "mod9",
+          427
+        ],
+        [
+          "q=43",
+          203
+        ],
+        [
+          "q=71",
+          44
+        ],
+        [
+          "q=113",
+          8
+        ],
+        [
+          "q=127",
+          2
+        ]
+      ],
+      "bad_class_count_by_q": {
+        "29": 5,
+        "43": 10,
+        "71": 12,
+        "113": 16,
+        "127": 24,
+        "197": 26,
+        "211": 32,
+        "239": 35
+      },
+      "finite_set_cannot_cover": true
+    },
+    {
+      "ell": 11,
+      "range": [
+        2048,
+        32768
+      ],
+      "residual_count": 0,
+      "residual_sample": [],
+      "top_usage": [
+        [
+          "q=23",
+          19736
+        ],
+        [
+          "mod9",
+          6827
+        ],
+        [
+          "q=67",
+          3597
+        ],
+        [
+          "q=89",
+          494
+        ],
+        [
+          "q=199",
+          62
+        ],
+        [
+          "q=331",
+          4
+        ]
+      ],
+      "bad_class_count_by_q": {
+        "23": 4,
+        "67": 9,
+        "89": 12,
+        "199": 14,
+        "331": 32,
+        "353": 43,
+        "397": 37
+      },
+      "finite_set_cannot_cover": true
+    },
+    {
+      "ell": 13,
+      "range": [
+        8192,
+        40000
+      ],
+      "residual_count": 0,
+      "residual_sample": [],
+      "top_usage": [
+        [
+          "q=53",
+          22408
+        ],
+        [
+          "mod9",
+          7068
+        ],
+        [
+          "q=79",
+          2041
+        ],
+        [
+          "q=131",
+          269
+        ],
+        [
+          "q=157",
+          18
+        ],
+        [
+          "q=313",
+          4
+        ]
+      ],
+      "bad_class_count_by_q": {
+        "53": 5,
+        "79": 10,
+        "131": 9,
+        "157": 17,
+        "313": 29
+      },
+      "finite_set_cannot_cover": true
+    }
+  ],
+  "R2_5_compression": [
+    {
+      "ell": 3,
+      "q": 7,
+      "ell_power_image_size": 3,
+      "expected": 3,
+      "fraction": 0.42857142857142855
+    },
+    {
+      "ell": 5,
+      "q": 11,
+      "ell_power_image_size": 3,
+      "expected": 3,
+      "fraction": 0.2727272727272727
+    },
+    {
+      "ell": 7,
+      "q": 29,
+      "ell_power_image_size": 5,
+      "expected": 5,
+      "fraction": 0.1724137931034483
+    },
+    {
+      "ell": 11,
+      "q": 23,
+      "ell_power_image_size": 3,
+      "expected": 3,
+      "fraction": 0.13043478260869565
+    },
+    {
+      "ell": 13,
+      "q": 53,
+      "ell_power_image_size": 5,
+      "expected": 5,
+      "fraction": 0.09433962264150944
+    }
+  ],
+  "R2_necessary_survivors_count": {
+    "3": 91,
+    "5": 367,
+    "7": 1428,
+    "11": 22756,
+    "13": 23562
+  }
+}

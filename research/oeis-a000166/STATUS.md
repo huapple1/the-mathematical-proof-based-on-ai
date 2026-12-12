@@ -350,3 +350,18 @@ p\mid w\iff q=1.
 - 脚本 `scripts/p3b_valuation.py`（`--self-check` 全通过），数据 `data/p3b_valuation.json`。
 - **仍开放**：该稀疏化依赖 P1 上界；ell≤19 已确证（p<1e6），ell≥23 需更高坏素数上界。
   原题 A000166 仍未解决。
+
+### 第 5 步：2^ℓ≤n 分支（2026-12-12）
+
+详见 [大 n 分支](RANGE2_LARGE_N.md)。脚本 `scripts/large_n_witness.py`，数据 `data/large_n_witness.json`。
+
+- **PAPER（R2-1）**：P3-B 的 3-adic 结构推广到**任意** n：\(a=v_3(n-1)\ge3\Rightarrow v_3(D_n)=a+2\)，
+  不再需要范围一 u=1。证明用 F 的模 \(3^a\) 周期 + `D_26≡10 mod 27`。
+- **PAPER（R2-2）**：\(n\equiv4,7\pmod9\iff v_3(D_n)=2\)，奇 ell 均排除（已有判据的完整刻画）。
+- **PAPER（R2-3，否证）**：**不存在有限素数见证集**对全部 n 排除——每个 q≡1 mod ell 都留下
+  非空坏类集（数据：ell=5,q=11 有 7 类），CRT 可拼出躲过任意有限集的 n。故必须用依赖 n 的见证。
+- **COMP（R2-4）**：\(2^\ell\le n<16\cdot2^\ell\) 窗口内，小素数见证（q<400）对 ell=3,5,7,11,13
+  **零残留**；见证很小（ell=5 用 q=11；ell=11 用 q=23）。
+- **PAPER+COMP（R2-5）**：\(u^\ell\bmod q\) 只取 ell 次幂剩余（占比 ~1/ell），像集大小与理论吻合。
+- **开放**：见证存在性全称（依赖 n 的 q，Artin 型）；\(a=v_3(n-1)\in\{0,2\}\)（a=2 是提升链，
+  \(n\equiv10\bmod27\Rightarrow v_3=4\)，\(n\equiv19\bmod27\) 继续分叉）。第 5 步与原题仍未解决。
