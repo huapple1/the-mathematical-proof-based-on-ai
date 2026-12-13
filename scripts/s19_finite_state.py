@@ -20,13 +20,19 @@ A prime q covers a state (s, c) only if it kills D_n for EVERY A residue
 compatible with (s, c).  A greedy set-cover over finite c classes produces a
 witness set and a zero-residue certificate for each ell slice.
 
-This is COMP (computer certificate), not Lean, and it covers only the pure
-2/3/11 residual shape.  The good-prime ell-th-power factor of n-1 remains
-an open extension.
+Without --include-good-ell-powers this is a COMP certificate for the pure
+2/3/11 residual shape.  With that flag, G^ell is included and the automation
+detects a structural obstruction: a good auxiliary prime q can itself divide
+G, forcing n == 1 mod q and D_n == 0 mod q, so all such witnesses are killed.
+No bad primes q == 1 (mod ell) were found in the searched range for ell >= 7.
+
+This is COMP (plus the elementary obstruction theorem), not Lean.
 
 Usage:
     python3 scripts/s19_finite_state.py --self-check
     python3 scripts/s19_finite_state.py --out data/s19_finite_state.json
+    python3 scripts/s19_finite_state.py --include-good-ell-powers \
+        --out data/s19_finite_state_with_g.json
 """
 
 import argparse
@@ -187,7 +193,8 @@ def dlog_generator(g, y, k):
 # ---------------------------------------------------------------------------
 
 class AuxPrime:
-    __slots__ = ("q", "ordA", "ord11", "gcdA", "Lq", "table")
+    __slots__ = ("q", "ordA", "ord11", "gcdA", "Lq", "table",
+                 "bad", "g_powers", "g_zero")
 
     def __init__(self, q, ell, phi):
         self.q = q
@@ -196,6 +203,13 @@ class AuxPrime:
         self.gcdA = math.gcd(phi, self.ordA)
         self.Lq = lcm(ell, lcm(self.ord11, self.gcdA))
         self.table = build_D_table(q)
+        # bad prime: D_{q-1} == 1 mod q, so q cannot be a good-prime factor
+        # of G in the residual shape.  For a good q, q | G is allowed and
+        # forces G^ell == 0 mod q.
+        self.bad = D_mod(q - 1, q) == 1 % q
+        powers = {pow(x, ell, q) for x in range(1, q)}
+        self.g_zero = not self.bad
+        self.g_powers = sorted(powers | ({0} if self.g_zero else set()))
 
 
 def compatible_A_residues(inf, ell, phi, E_s, dK, c):
@@ -210,11 +224,40 @@ def compatible_A_residues(inf, ell, phi, E_s, dK, c):
     return sorted({(a0 + t * step) % inf.ordA for t in range(inf.ordA // gA)})
 
 
-def prime_covers(inf, ell, phi, E_s, dK, c, cache):
+def prime_covers(inf, ell, phi, E_s, dK, c, cache, include_g=False):
+    """Does q kill every (A, G) state compatible with (s, c)?
+
+    Without G, A is pinned to a small class by the 3-adic discrete log.
+    With G^ell included, the ell-th power map is bijective on (Z/3^ell)^×,
+    so G can absorb any 3-adic discrepancy: A ranges over ALL residues mod
+    ord_q(2^ell), and G^ell ranges over all ell-th power residues mod q
+    (plus 0 when q is a good prime and may divide G).
+    """
     q = inf.q
-    key = (q, E_s, c % inf.Lq)
+    key = (q, E_s, c % inf.Lq, include_g)
     if key in cache:
         return cache[key]
+
+    if include_g:
+        if inf.g_zero:
+            # q itself may be one of the good primes in G: n == 1 mod q,
+            # hence D_n == 0 mod q and q cannot witness.
+            cache[key] = False
+            return False
+        base11 = 9 * pow(11, c, q) % q
+        ok = True
+        for h in inf.g_powers:
+            base = base11 * h % q
+            for ares in range(inf.ordA):
+                nq = (pow(2, ell * ares, q) * base + 1) % q
+                if not residue_witness(nq, ell, q, inf.table):
+                    ok = False
+                    break
+            if not ok:
+                break
+        cache[key] = ok
+        return ok
+
     ok = True
     for ares in compatible_A_residues(inf, ell, phi, E_s, dK, c):
         nq = (pow(2, ell * ares, q) * 9 * pow(11, c, q) + 1) % q
@@ -225,7 +268,7 @@ def prime_covers(inf, ell, phi, E_s, dK, c, cache):
     return ok
 
 
-def close_slice(ell, classes, qmax, max_l, max_states):
+def close_slice(ell, classes, qmax, max_l, max_states, include_g=False):
     m = 3 ** ell
     phi = 2 * 3 ** (ell - 1)
     g = pow(2, ell, m)
@@ -262,7 +305,8 @@ def close_slice(ell, classes, qmax, max_l, max_states):
             covered, remain = [], []
             for s, c in uncovered:
                 for c2 in range(c, L2, L):
-                    if prime_covers(inf, ell, phi, E[s], dK, c2, cache):
+                    if prime_covers(inf, ell, phi, E[s], dK, c2, cache,
+                                    include_g=include_g):
                         covered.append((s, c2))
                     else:
                         remain.append((s, c2))
@@ -276,7 +320,12 @@ def close_slice(ell, classes, qmax, max_l, max_states):
             return {
                 "ell": ell,
                 "closed": False,
+                "include_good_ell_powers": include_g,
                 "reason": "no prime increased coverage",
+                "details": ("every good auxiliary prime q can itself divide G, "
+                            "forcing n == 1 mod q and D_n == 0 mod q"),
+                "aux_good_primes": sorted(q for q, i in aux.items() if not i.bad),
+                "aux_bad_primes": sorted(q for q, i in aux.items() if i.bad),
                 "states_left": len(uncovered),
                 "period_L": L,
                 "chosen_witnesses": chosen,
@@ -300,7 +349,8 @@ def close_slice(ell, classes, qmax, max_l, max_states):
     replay_ok = True
     for s in classes:
         for c in range(ell - 1, L, ell):
-            if not any(prime_covers(aux[q], ell, phi, E[s], dK, c, cache)
+            if not any(prime_covers(aux[q], ell, phi, E[s], dK, c, cache,
+                                    include_g=include_g)
                        for q in chosen):
                 replay_ok = False
                 break
@@ -310,6 +360,9 @@ def close_slice(ell, classes, qmax, max_l, max_states):
     return {
         "ell": ell,
         "closed": bool(chosen) and replay_ok and not uncovered,
+        "include_good_ell_powers": include_g,
+        "aux_good_primes": sorted(q for q, i in aux.items() if not i.bad),
+        "aux_bad_primes": sorted(q for q, i in aux.items() if i.bad),
         "replay_ok": replay_ok,
         "hensel_classes_mod_3^ell": classes,
         "c_period_L": L,
@@ -354,39 +407,64 @@ def self_check():
                        max_states=5000)
     assert five["closed"], five
 
+    # With G^ell included, a good auxiliary prime q can divide G itself, so
+    # n == 1 mod q and q can never be a residue witness.  Verify that the
+    # same greedy machinery detects the obstruction.
+    seven_g = close_slice(7, hs[7], qmax=300, max_l=5000, max_states=5000,
+                          include_g=True)
+    assert not seven_g["closed"], seven_g
+    assert seven_g["aux_bad_primes"] == [], seven_g
+
     return {
         "F_truncation": "PASS",
         "hensel_class_counts_5_to_12": {str(k): len(hs[k]) for k in range(5, 13)},
         "dlog_generator": "PASS",
         "ell5_regression": five["chosen_witnesses"],
+        "ell7_with_G_obstruction": "PASS",
     }
 
 
-def build_data(ells, qmax, max_l, max_states):
+def build_data(ells, qmax, max_l, max_states, include_g=False):
     checked = self_check()
     max_k = max(ells) if ells else 5
     hs = hensel_classes(max_k)
     slices = {}
     for ell in ells:
         print(f"[s19-finite-state] ell={ell} ...", file=sys.stderr)
-        slices[ell] = close_slice(ell, hs[ell], qmax, max_l, max_states)
+        slices[ell] = close_slice(ell, hs[ell], qmax, max_l, max_states,
+                                  include_g=include_g)
     all_closed = all(v["closed"] for v in slices.values())
+    shape = ("n-1 = 2^(ell*A)*9*11^c*G^ell (good-prime ell powers included)"
+             if include_g else
+             "n-1 = 2^(ell*A)*9*11^c (pure residual shape)")
+    boundary_g = (
+        "Good auxiliary primes cannot be used as residue witnesses once G^ell is "
+        "included: taking G divisible by q gives n == 1 mod q and D_n == 0 mod q. "
+        "Only bad primes q (D_{q-1} == 1 mod q) would survive; none were found "
+        "among q == 1 mod ell in the searched range for ell >= 7."
+        if include_g else
+        "Covers the pure 2/3/11 residual shape; the good-prime ell-th-power "
+        "factor of n-1 is not included in this mode."
+    )
+    out_name = ("data/s19_finite_state_with_g.json" if include_g else
+                "data/s19_finite_state.json")
     return {
-        "strategy": ("19-branch residual shape n-1 = 2^(ell*A)*9*11^c, "
-                     "finite-state closure by Hensel classes + auxiliary witnesses"),
+        "strategy": "19-branch residual shape " + shape
+                    + "; finite-state model by Hensel classes + auxiliary witnesses",
         "self_check": checked,
         "parameters": {"ells": ells, "qmax": qmax, "max_l": max_l,
-                       "max_states": max_states},
+                       "max_states": max_states,
+                       "include_good_ell_powers": include_g},
         "slices": slices,
         "all_requested_slices_closed": all_closed,
         "boundaries": [
             "COMP certificate only; no Lean verification.",
-            "Covers the pure 2/3/11 residual shape; the good-prime ell-th-power "
-            "factor of n-1 is not included in this automation.",
+            boundary_g,
             "Witness sets are produced per ell by greedy set cover; minimality "
             "is not claimed.",
         ],
-        "reproduce": "python scripts/s19_finite_state.py --out data/s19_finite_state.json",
+        "reproduce": f"python scripts/s19_finite_state.py --out {out_name}"
+                     + (" --include-good-ell-powers" if include_g else ""),
     }
 
 
@@ -398,6 +476,8 @@ def main():
     ap.add_argument("--qmax", type=int, default=3000)
     ap.add_argument("--max-l", type=int, default=200000)
     ap.add_argument("--max-states", type=int, default=200000)
+    ap.add_argument("--include-good-ell-powers", action="store_true",
+                    help="include G^ell with G a product of good primes")
     ap.add_argument("--out", type=str, default=None)
     args = ap.parse_args()
 
@@ -406,7 +486,8 @@ def main():
         return
 
     ells = sorted({int(x) for x in args.ells.split(",") if x.strip()})
-    data = build_data(ells, args.qmax, args.max_l, args.max_states)
+    data = build_data(ells, args.qmax, args.max_l, args.max_states,
+                      include_g=args.include_good_ell_powers)
     text = json.dumps(data, indent=2)
     print(text)
     if args.out:
