@@ -363,5 +363,22 @@ p\mid w\iff q=1.
 - **COMP（R2-4）**：\(2^\ell\le n<16\cdot2^\ell\) 窗口内，小素数见证（q<400）对 ell=3,5,7,11,13
   **零残留**；见证很小（ell=5 用 q=11；ell=11 用 q=23）。
 - **PAPER+COMP（R2-5）**：\(u^\ell\bmod q\) 只取 ell 次幂剩余（占比 ~1/ell），像集大小与理论吻合。
-- **开放**：见证存在性全称（依赖 n 的 q，Artin 型）；\(a=v_3(n-1)\in\{0,2\}\)（a=2 是提升链，
+- **开放**：\(a=v_3(n-1)\in\{0,2\}\)（a=2 是提升链，
   \(n\equiv10\bmod27\Rightarrow v_3=4\)，\(n\equiv19\bmod27\) 继续分叉）。第 5 步与原题仍未解决。
+  （见证存在性本身的"Artin 型/无条件证据不足"表述已于 2026-12-13 修正，见下条。）
+
+### 依赖 n 的见证：无条件澄清与初等赋值（2026-12-13）
+
+详见 [DEPENDENT_WITNESS.md](DEPENDENT_WITNESS.md)。脚本 `scripts/dependent_witness.py`，
+数据 `data/dependent_witness.json`。
+
+- **修正（PAPER）**：单候选 Chebotarev 见证密度定理是**无条件**的，不需 GRH、不需 Kummer
+  无关性。此前 RANGE2/P3 笔记中"Artin 型 / 无条件证据不足"是错的——混淆了"见证存在性"
+  与"最小见证的有效上界（需 GRH）"。定理 DW：若 \(D_n\) 非 ℓ 次幂，则 q≡1 mod ℓ 中为
+  ℓ 次非剩余的密度为 \((1-1/\ell)\)。数值验证 5 组全部吻合。
+- **PAPER（引理 W2）**：\(D_{p-1}\equiv !p\pmod p\)，由此补上 `common.py` 长期使用的坏素数
+  等价性 \(K(p)\equiv1\iff D_{p-1}\equiv1\) 的初等证明（此前仅数值观察）。429 个素数验证。
+- **PAPER（引理 W3）**：好素数 \(p\mid n-1\Rightarrow v_p(D_n)=v_p(n-1)\)，故 \(D_n=b^\ell
+  \Rightarrow\ell\mid v_p(n-1)\)。这是初等、依赖 n、无 Chebotarev 的必要条件；14 个好素数验证。
+- **逻辑地位（PAPER，澄清）**：定理 DW 只给"非幂 ⇒ 见证存在"，逆推（用见证证非幂）是循环，
+  不能闭合原题；闭合只能靠 W2/W3/P3-B/R2-1 这类不预设结论的初等障碍。原题仍未解决。

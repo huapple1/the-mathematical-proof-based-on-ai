@@ -91,5 +91,19 @@
   把第 5 步见证路线限定为"依赖 n 选取"，固定素数表无法完成。
 - **COMP** R2-4 小素数见证在 \(2^\ell\le n\) 有限窗口对 ell≤13 零残留；R2-5 的 ℓ 次幂像集压缩
   与理论吻合。脚本 `scripts/large_n_witness.py`，数据 `data/large_n_witness.json`。
-- **下一检查点** 攻见证存在性全称命题（依赖 n 的 q，Kummer–Chebotarev 给定 n 版本），
-  以及 \(a=v_3(n-1)\in\{0,2\}\) 的 3-adic 提升链。这两项是第 5 步核心缺口；原题仍未解决。
+- **下一检查点** 攻 \(a=v_3(n-1)\in\{0,2\}\) 的 3-adic 提升链，这是第 5 步真正的核心缺口。
+  见证存在性全称命题已于 2026-12-13 澄清：单候选 Chebotarev 见证密度 \((1-1/\ell)\) 是
+  无条件的（见 [DEPENDENT_WITNESS.md](DEPENDENT_WITNESS.md) 定理 DW），但逆用会循环，
+  不能证明 \(D_n\) 非幂；"无条件证据不足"的旧表述已废弃。原题仍未解决。
+
+### 依赖 n 的见证检查点（2026-12-13）
+
+详见 [DEPENDENT_WITNESS.md](DEPENDENT_WITNESS.md)。
+
+- **修正（PAPER）** 单候选见证密度 \((1-1/\ell)\) 无条件成立（不需 GRH、不需 Kummer 无关），
+  数值 5 组吻合；GRH 只影响最小见证的有效上界。澄清逆用循环，不能闭合原题。
+- **PAPER** 引理 W2 \(D_{p-1}\equiv !p\pmod p\)，补上坏素数等价性的初等证明；
+  引理 W3 好素数 \(p\mid n-1\Rightarrow v_p(D_n)=v_p(n-1)\)，给出初等、依赖 n 的必要条件
+  \(\ell\mid v_p(n-1)\)。脚本 `scripts/dependent_witness.py --self-check` 全通过。
+- **下一检查点** 攻 \(a=v_3(n-1)=2\) 提升链，或把 W2/W3 形式化为 Lean（核心为下降阶乘展开
+  + 周期引理，最适合第一批机器验证）。原题 A000166 仍未解决。

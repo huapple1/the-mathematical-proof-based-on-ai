@@ -1,0 +1,88 @@
+{
+  "W2": {
+    "statement": "D_{p-1} \u2261 !p (mod p)",
+    "primes_checked": 429,
+    "all_hold": true,
+    "bad_primes_upto_3000": [
+      3,
+      11
+    ]
+  },
+  "W3": {
+    "checked": "p<60, a<=3, p^a*t<=1e5",
+    "good_primes_sample": [
+      5,
+      7,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59
+    ],
+    "statement": "p|n-1 good => v_p(D_n)=v_p(n-1) => ell | v_p(n-1)"
+  },
+  "Chebotarev_single": {
+    "statement": "density of ell-nonresidue witnesses = (ell-1)/ell",
+    "unconditional": true,
+    "rows": [
+      {
+        "ell": 3,
+        "n": 5,
+        "D_n": 44,
+        "total_q": 3014,
+        "witness_count": 2010,
+        "density": 0.6669,
+        "predicted": 0.6667,
+        "least_witness": 7
+      },
+      {
+        "ell": 3,
+        "n": 8,
+        "D_n": 14833,
+        "total_q": 3011,
+        "witness_count": 1976,
+        "density": 0.6563,
+        "predicted": 0.6667,
+        "least_witness": 19
+      },
+      {
+        "ell": 5,
+        "n": 10,
+        "D_n": 1334961,
+        "total_q": 1507,
+        "witness_count": 1185,
+        "density": 0.7863,
+        "predicted": 0.8,
+        "least_witness": 31
+      },
+      {
+        "ell": 5,
+        "n": 17,
+        "D_n": 130850092279664,
+        "total_q": 1508,
+        "witness_count": 1241,
+        "density": 0.8229,
+        "predicted": 0.8,
+        "least_witness": 61
+      },
+      {
+        "ell": 7,
+        "n": 20,
+        "D_n": 895014631192902121,
+        "total_q": 1005,
+        "witness_count": 856,
+        "density": 0.8517,
+        "predicted": 0.8571,
+        "least_witness": 43
+      }
+    ]
+  },
+  "logic_note": "Chebotarev gives: if D_n is not an ell-th power then witnesses exist with density (ell-1)/ell. The converse is what would be needed to prove the original conjecture, and is circular. Only W2/W3 give unconditional n-dependent necessary conditions."
+}
