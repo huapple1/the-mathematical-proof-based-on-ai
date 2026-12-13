@@ -382,3 +382,16 @@ p\mid w\iff q=1.
   \Rightarrow\ell\mid v_p(n-1)\)。这是初等、依赖 n、无 Chebotarev 的必要条件；14 个好素数验证。
 - **逻辑地位（PAPER，澄清）**：定理 DW 只给"非幂 ⇒ 见证存在"，逆推（用见证证非幂）是循环，
   不能闭合原题；闭合只能靠 W2/W3/P3-B/R2-1 这类不预设结论的初等障碍。原题仍未解决。
+
+### v₃(n−1)=2 分支：二分定理与无限 Hensel 链（2026-12-13）
+
+详见 [A2_LIFTING.md](A2_LIFTING.md)。脚本 `scripts/a2_lifting.py`，数据 `data/a2_lifting.json`。
+
+- **PAPER（定理 A）**：\(n\equiv10\bmod27\Rightarrow v_3(D_n)=4\) 恰好——核心同余
+  \(F_9-F_8\equiv9\bmod27\)（\(v_3=2\)），mod 81 确认不再提升。故奇 ℓ 全排除，**整类一次清掉**。
+- **PAPER（定理 B）**：\(n\equiv19\bmod27\Rightarrow\) 无限 Hensel 链（\(F_{18}-F_{17}\equiv0\bmod27\)）。
+  \(S_k=\{n\bmod3^k:v_3(D_n)\ge k\}\) 的类数：\(|S_4|=3\)，\(|S_k|=9\ (k\ge5)\) 验证到 k=10。
+  **负面边界**：对每个奇 ℓ 存在 n 使 ℓ|v₃(D_n)，故 3-adic 单独无法闭合 a=2 分支；
+  多赋值联合（v₂,v₃,v₁₁）也不够（ℓ=5 有 168 个 n<2000 的联合命中）。
+- 配合 R2-2（a=1）、P3-B/R2-1（a≥3），完整 3-adic 图景见笔记 §4；剩余开放：a=0 与
+  a=2,n≡19 分支，均需 3-adic 以外的障碍。与五幂整除链同构。原题仍未解决。

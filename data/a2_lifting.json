@@ -1,0 +1,148 @@
+{
+  "Theorem_A": {
+    "statement": "n\u226110 mod27 (t\u22611 mod3) => v3(D_n)=4 exactly",
+    "core_congruence": "F_9 - F_8 \u2261 9 (mod 27), v3=2",
+    "verified": "t=1..16 step3, v3D=4; mod81 confirms v3(C)=2"
+  },
+  "Theorem_B": {
+    "statement": "n\u226119 mod27 (t\u22612 mod3) => infinite Hensel chain, exactly 9 classes mod 3^k with v3(D_n)>=k for k>=4",
+    "core_congruence": "F_18 - F_17 \u2261 0 (mod 27)",
+    "hensel_class_counts": {
+      "4": 3,
+      "5": 9,
+      "6": 9,
+      "7": 9,
+      "8": 9,
+      "9": 9,
+      "10": 9
+    },
+    "hensel_classes": {
+      "mod_3^4": {
+        "count": 3,
+        "classes": [
+          19,
+          46,
+          73
+        ]
+      },
+      "mod_3^5": {
+        "count": 9,
+        "classes": [
+          19,
+          46,
+          73,
+          100,
+          127,
+          154,
+          181,
+          208,
+          235
+        ]
+      },
+      "mod_3^6": {
+        "count": 9,
+        "classes": [
+          46,
+          127,
+          208,
+          289,
+          370,
+          451,
+          532,
+          613,
+          694
+        ]
+      },
+      "mod_3^7": {
+        "count": 9,
+        "classes": [
+          208,
+          451,
+          694,
+          937,
+          1180,
+          1423,
+          1666,
+          1909,
+          2152
+        ]
+      },
+      "mod_3^8": {
+        "count": 9,
+        "classes": [
+          694,
+          1423,
+          2152,
+          2881,
+          3610,
+          4339,
+          5068,
+          5797,
+          6526
+        ]
+      }
+    },
+    "v3_distribution_t_lt_2000": {
+      "5": 444,
+      "6": 148,
+      "7": 50,
+      "8": 16,
+      "9": 5,
+      "10": 2,
+      "11": 1
+    },
+    "ell_divisibility_hits": {
+      "3": {
+        "count": 153,
+        "sample_t": [
+          5,
+          14,
+          32,
+          41,
+          59,
+          68,
+          86,
+          95
+        ]
+      },
+      "5": {
+        "count": 446,
+        "sample_t": [
+          2,
+          8,
+          11,
+          17,
+          20,
+          26,
+          29,
+          35
+        ]
+      },
+      "7": {
+        "count": 50,
+        "sample_t": [
+          23,
+          50,
+          104,
+          131,
+          185,
+          212,
+          266,
+          293
+        ]
+      },
+      "11": {
+        "count": 1,
+        "sample_t": [
+          1697
+        ]
+      },
+      "13": {
+        "count": 0,
+        "sample_t": []
+      }
+    }
+  },
+  "conclusion": "3-adic valuation alone cannot exclude all a=2 candidates: the lifting chain is infinite, so for every odd ell some n has ell | v3(D_n). Exclusion needs independent obstacles (other primes' valuations or n-dependent residue witnesses).",
+  "reproduce": "python scripts/a2_lifting.py --self-check"
+}

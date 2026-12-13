@@ -126,10 +126,11 @@ a=1\ \text{被排除};\qquad a\ge3\Rightarrow \ell\mid a+2;\qquad a\in\{0,2\}\ \
    不需 Kummer 无关性，见 [DEPENDENT_WITNESS.md](DEPENDENT_WITNESS.md) 定理 DW）；
    GRH 只影响最小见证的有效上界。P3-A 的 \((1-1/\ell)^t\) 是"一个素数同时见证 t 个候选"，
    与单候选情形不同。真正未闭合的是"证明 \(D_n\) 非 \(\ell\) 次幂"本身——逆用见证会循环。
-2. **\(a=v_3(n-1)\in\{0,2\}\)**：\(a=0\) 时 \(v_3(D_n)=0\) 无信息；\(a=2\) 是提升链
-   ——\(v_3(D_8-1)=2=a\) 处于临界，\(v_3(D_n)\in\{4,5,6,\dots\}\) 依赖 \(n\bmod3^k\) 的更高位
-   （数据：\(n\equiv10\bmod27\Rightarrow v_3=4\)；\(n\equiv19\bmod27\) 又依 mod 81 分叉）。
-   类比五幂整除链的无限提升，需新工具闭合。
+2. **\(a=v_3(n-1)\in\{0,2\}\)**：\(a=0\) 时 \(v_3(D_n)=0\) 无信息。\(a=2\) 已于
+   2026-12-13 精确刻画（见 [A2_LIFTING.md](A2_LIFTING.md)）：
+   \(n\equiv10\bmod27\Rightarrow v_3(D_n)=4\)（PAPER，奇 ℓ 全排除，整类一次清掉）；
+   \(n\equiv19\bmod27\) 是无限 Hensel 链（每层 9 类），3-adic 单独无法闭合。
+   剩余开放：a=0，及 a=2 的 19 分支需 3-adic 以外的障碍。
 3. **P1 上界**：奇素数指数的 \(n-1\) 素因子条件依赖坏素数集，\(\ell\ge23\) 需更高上界。
 4. 原题 A000166 完全幂猜想**仍未解决**；本轮无 LEAN 验证。
 
