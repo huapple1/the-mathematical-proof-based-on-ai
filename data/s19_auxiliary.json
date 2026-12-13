@@ -1,0 +1,295 @@
+{
+  "strategy": "3-adic locate (Hensel S_ell) + auxiliary-prime exclude",
+  "valuation_lemmas": {
+    "V2": "v_2(D_n)=v_2(n-1) on 19-branch",
+    "V11": "v_11(D_n)=c+1 (c>=1) for n-1=2^5*9*11^c",
+    "ord_31_11": 30,
+    "2^5_mod_31": 1
+  },
+  "minimal_n_with_ell_dividing_v3": {
+    "3": {
+      "n": 46,
+      "t": 5,
+      "v3": 6,
+      "n_minus_1": 45,
+      "valuation_witness": [
+        {
+          "p": 5,
+          "e": 1,
+          "kind": "W3"
+        }
+      ]
+    },
+    "5": {
+      "n": 19,
+      "t": 2,
+      "v3": 5,
+      "n_minus_1": 18,
+      "valuation_witness": [
+        {
+          "p": 2,
+          "e": 1,
+          "kind": "V2"
+        }
+      ]
+    },
+    "7": {
+      "n": 208,
+      "t": 23,
+      "v3": 7,
+      "n_minus_1": 207,
+      "valuation_witness": [
+        {
+          "p": 23,
+          "e": 1,
+          "kind": "W3"
+        }
+      ]
+    },
+    "11": {
+      "n": 15274,
+      "t": 1697,
+      "v3": 11,
+      "n_minus_1": 15273,
+      "valuation_witness": [
+        {
+          "p": 1697,
+          "e": 1,
+          "kind": "W3"
+        }
+      ]
+    },
+    "13": null
+  },
+  "ell5_residual_candidates": [
+    {
+      "A": 0,
+      "c": 9,
+      "n": 21221529220,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 0,
+      "c": 19,
+      "n": 550431814035730916620,
+      "v3": 5,
+      "residue_witness": 41
+    },
+    {
+      "A": 0,
+      "c": 39,
+      "n": 370303000103257787502731094830974803811420,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 1,
+      "c": 4,
+      "n": 4216609,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 1,
+      "c": 14,
+      "n": 109367952071973409,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 1,
+      "c": 34,
+      "n": 73577289202204576190693600378707327009,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 2,
+      "c": 9,
+      "n": 21730845920257,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 2,
+      "c": 29,
+      "n": 14619426482732466349803448672275457,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 2,
+      "c": 39,
+      "n": 379190272105735974402796641106918199102893057,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 3,
+      "c": 4,
+      "n": 4317806593,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 3,
+      "c": 24,
+      "n": 2904804362887774203163658452993,
+      "v3": 5,
+      "residue_witness": 61
+    },
+    {
+      "A": 3,
+      "c": 34,
+      "n": 75343144143057486019270246787796302856193,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 4,
+      "c": 19,
+      "n": 577169589834330581624684545,
+      "v3": 5,
+      "residue_witness": 41
+    },
+    {
+      "A": 4,
+      "c": 29,
+      "n": 14970292718318045542198731440410066945,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 5,
+      "c": 14,
+      "n": 114680609711821588267009,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 5,
+      "c": 24,
+      "n": 2974519667597080784039586255863809,
+      "v3": 5,
+      "residue_witness": 61
+    },
+    {
+      "A": 6,
+      "c": 9,
+      "n": 22786443491678355457,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 6,
+      "c": 19,
+      "n": 591021659990354515583676973057,
+      "v3": 5,
+      "residue_witness": 61
+    },
+    {
+      "A": 6,
+      "c": 39,
+      "n": 397609818763544205095386890745327857542515189088257,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 7,
+      "c": 4,
+      "n": 4527548365012993,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 7,
+      "c": 14,
+      "n": 117432944344905306385416193,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 7,
+      "c": 34,
+      "n": 79003012712950646460142318295760296063734382593,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 8,
+      "c": 9,
+      "n": 23333318135478635986945,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 8,
+      "c": 29,
+      "n": 15697489657403062922456577018859426355871745,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 8,
+      "c": 39,
+      "n": 407152454413869266017676176123215726123535553626374145,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 9,
+      "c": 4,
+      "n": 4636209525773303809,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 9,
+      "c": 24,
+      "n": 3119009934970276580205093197828648337409,
+      "v3": 5,
+      "residue_witness": 61
+    },
+    {
+      "A": 9,
+      "c": 34,
+      "n": 80899085018061461975185733934858543169264007774209,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 10,
+      "c": 19,
+      "n": 619731128146045976532669665699168257,
+      "v3": 5,
+      "residue_witness": 61
+    },
+    {
+      "A": 10,
+      "c": 29,
+      "n": 16074229409180736432595534867312052588412665857,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 11,
+      "c": 14,
+      "n": 123137367049403426548394168942593,
+      "v3": 5,
+      "residue_witness": 31
+    },
+    {
+      "A": 11,
+      "c": 24,
+      "n": 3193866173409563218130015434576535897505793,
+      "v3": 5,
+      "residue_witness": 61
+    }
+  ],
+  "ell5_residual_count": 32,
+  "ell5_all_killed_by_residue_witness": true,
+  "ell5_single_q31_suffices": false,
+  "conclusion": "All minimal n with ell|v_3(D_n) are excluded by elementary valuation witnesses. Valuation-residual candidates have finite-state residue structure; for ell=5 they are all killed by small residue witnesses (q<1000), but no single prime covers all c-classes (q=31 misses c\u226119 mod 30), matching the R2-3 CRT picture at the restricted shape. Full closure requires a finite witness set per ell; the 19-branch is NOT closed by 3-adic alone, but auxiliary primes close the computed ell=5 slice.",
+  "reproduce": "python scripts/s19_auxiliary.py --self-check"
+}
