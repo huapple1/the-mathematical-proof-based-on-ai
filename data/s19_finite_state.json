@@ -1,0 +1,573 @@
+{
+  "strategy": "19-branch residual shape n-1 = 2^(ell*A)*9*11^c, finite-state closure by Hensel classes + auxiliary witnesses",
+  "self_check": {
+    "F_truncation": "PASS",
+    "hensel_class_counts_5_to_12": {
+      "5": 9,
+      "6": 9,
+      "7": 9,
+      "8": 9,
+      "9": 9,
+      "10": 9,
+      "11": 9,
+      "12": 9
+    },
+    "dlog_generator": "PASS",
+    "ell5_regression": [
+      241,
+      271,
+      61
+    ]
+  },
+  "parameters": {
+    "ells": [
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+    ],
+    "qmax": 3000,
+    "max_l": 200000,
+    "max_states": 200000
+  },
+  "slices": {
+    "7": {
+      "ell": 7,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        208,
+        451,
+        694,
+        937,
+        1180,
+        1423,
+        1666,
+        1909,
+        2152
+      ],
+      "c_period_L": 154224,
+      "c_classes": 22032,
+      "state_count": 198288,
+      "chosen_witnesses": [
+        1429,
+        2269,
+        337,
+        29
+      ],
+      "greedy_rounds": [
+        {
+          "q": 1429,
+          "ord_2^ell": 12,
+          "ord_11": 1428,
+          "gcd_phi_ordA": 6,
+          "period_L": 1428,
+          "newly_covered": 1728,
+          "states_left": 108
+        },
+        {
+          "q": 2269,
+          "ord_2^ell": 324,
+          "ord_11": 567,
+          "gcd_phi_ordA": 162,
+          "period_L": 38556,
+          "newly_covered": 2142,
+          "states_left": 774
+        },
+        {
+          "q": 337,
+          "ord_2^ell": 3,
+          "ord_11": 112,
+          "gcd_phi_ordA": 3,
+          "period_L": 154224,
+          "newly_covered": 2835,
+          "states_left": 261
+        },
+        {
+          "q": 29,
+          "ord_2^ell": 4,
+          "ord_11": 28,
+          "gcd_phi_ordA": 2,
+          "period_L": 154224,
+          "newly_covered": 261,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "11": {
+      "ell": 11,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        15274,
+        34957,
+        54640,
+        74323,
+        94006,
+        113689,
+        133372,
+        153055,
+        172738
+      ],
+      "c_period_L": 92070,
+      "c_classes": 8370,
+      "state_count": 75330,
+      "chosen_witnesses": [
+        2971,
+        683,
+        89
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2971,
+          "ord_2^ell": 10,
+          "ord_11": 2970,
+          "gcd_phi_ordA": 2,
+          "period_L": 2970,
+          "newly_covered": 1800,
+          "states_left": 630
+        },
+        {
+          "q": 683,
+          "ord_2^ell": 2,
+          "ord_11": 682,
+          "gcd_phi_ordA": 2,
+          "period_L": 92070,
+          "newly_covered": 16380,
+          "states_left": 3150
+        },
+        {
+          "q": 89,
+          "ord_2^ell": 1,
+          "ord_11": 22,
+          "gcd_phi_ordA": 1,
+          "period_L": 92070,
+          "newly_covered": 3150,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "13": {
+      "ell": 13,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        113689,
+        290836,
+        467983,
+        645130,
+        822277,
+        999424,
+        1176571,
+        1353718,
+        1530865
+      ],
+      "c_period_L": 169260,
+      "c_classes": 13020,
+      "state_count": 117180,
+      "chosen_witnesses": [
+        2731,
+        1613,
+        53
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2731,
+          "ord_2^ell": 2,
+          "ord_11": 2730,
+          "gcd_phi_ordA": 2,
+          "period_L": 2730,
+          "newly_covered": 1764,
+          "states_left": 126
+        },
+        {
+          "q": 1613,
+          "ord_2^ell": 4,
+          "ord_11": 1612,
+          "gcd_phi_ordA": 2,
+          "period_L": 169260,
+          "newly_covered": 7560,
+          "states_left": 252
+        },
+        {
+          "q": 53,
+          "ord_2^ell": 4,
+          "ord_11": 26,
+          "gcd_phi_ordA": 2,
+          "period_L": 169260,
+          "newly_covered": 252,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "17": {
+      "ell": 17,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        7553863,
+        21902770,
+        36251677,
+        50600584,
+        64949491,
+        79298398,
+        93647305,
+        107996212,
+        122345119
+      ],
+      "c_period_L": 37128,
+      "c_classes": 2184,
+      "state_count": 19656,
+      "chosen_witnesses": [
+        2857,
+        443
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2857,
+          "ord_2^ell": 6,
+          "ord_11": 2856,
+          "gcd_phi_ordA": 6,
+          "period_L": 2856,
+          "newly_covered": 1458,
+          "states_left": 54
+        },
+        {
+          "q": 443,
+          "ord_2^ell": 26,
+          "ord_11": 442,
+          "gcd_phi_ordA": 2,
+          "period_L": 37128,
+          "newly_covered": 702,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "19": {
+      "ell": 19,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        50600584,
+        179740747,
+        308880910,
+        438021073,
+        567161236,
+        696301399,
+        825441562,
+        954581725,
+        1083721888
+      ],
+      "c_period_L": 57456,
+      "c_classes": 3024,
+      "state_count": 27216,
+      "chosen_witnesses": [
+        2053,
+        2129,
+        457
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2053,
+          "ord_2^ell": 108,
+          "ord_11": 684,
+          "gcd_phi_ordA": 54,
+          "period_L": 2052,
+          "newly_covered": 936,
+          "states_left": 36
+        },
+        {
+          "q": 2129,
+          "ord_2^ell": 28,
+          "ord_11": 2128,
+          "gcd_phi_ordA": 2,
+          "period_L": 57456,
+          "newly_covered": 504,
+          "states_left": 504
+        },
+        {
+          "q": 457,
+          "ord_2^ell": 4,
+          "ord_11": 152,
+          "gcd_phi_ordA": 2,
+          "period_L": 57456,
+          "newly_covered": 504,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "23": {
+      "ell": 23,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        6636748897,
+        17097102100,
+        27557455303,
+        38017808506,
+        48478161709,
+        58938514912,
+        69398868115,
+        79859221318,
+        90319574521
+      ],
+      "c_period_L": 102856,
+      "c_classes": 4472,
+      "state_count": 40248,
+      "chosen_witnesses": [
+        2393,
+        1979,
+        47
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2393,
+          "ord_2^ell": 26,
+          "ord_11": 2392,
+          "gcd_phi_ordA": 2,
+          "period_L": 2392,
+          "newly_covered": 585,
+          "states_left": 351
+        },
+        {
+          "q": 1979,
+          "ord_2^ell": 86,
+          "ord_11": 989,
+          "gcd_phi_ordA": 2,
+          "period_L": 102856,
+          "newly_covered": 10062,
+          "states_left": 5031
+        },
+        {
+          "q": 47,
+          "ord_2^ell": 1,
+          "ord_11": 46,
+          "gcd_phi_ordA": 1,
+          "period_L": 102856,
+          "newly_covered": 5031,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "29": {
+      "ell": 29,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        6669881739208,
+        14295479224195,
+        21921076709182,
+        29546674194169,
+        37172271679156,
+        44797869164143,
+        52423466649130,
+        60049064134117,
+        67674661619104
+      ],
+      "c_period_L": 52200,
+      "c_classes": 1800,
+      "state_count": 16200,
+      "chosen_witnesses": [
+        2089,
+        1451
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2089,
+          "ord_2^ell": 1,
+          "ord_11": 2088,
+          "gcd_phi_ordA": 1,
+          "period_L": 2088,
+          "newly_covered": 639,
+          "states_left": 9
+        },
+        {
+          "q": 1451,
+          "ord_2^ell": 50,
+          "ord_11": 725,
+          "gcd_phi_ordA": 2,
+          "period_L": 52200,
+          "newly_covered": 225,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "31": {
+      "ell": 31,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        44797869164143,
+        113428246529026,
+        182058623893909,
+        250689001258792,
+        319319378623675,
+        387949755988558,
+        456580133353441,
+        525210510718324,
+        593840888083207
+      ],
+      "c_period_L": 1860,
+      "c_classes": 60,
+      "state_count": 540,
+      "chosen_witnesses": [
+        1861
+      ],
+      "greedy_rounds": [
+        {
+          "q": 1861,
+          "ord_2^ell": 60,
+          "ord_11": 1860,
+          "gcd_phi_ordA": 6,
+          "period_L": 1860,
+          "newly_covered": 540,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "37": {
+      "ell": 37,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        21045693342818341,
+        71077238441818048,
+        121108783540817755,
+        171140328639817462,
+        221171873738817169,
+        271203418837816876,
+        321234963936816583,
+        371266509035816290,
+        421298054134815997
+      ],
+      "c_period_L": 49062,
+      "c_classes": 1326,
+      "state_count": 11934,
+      "chosen_witnesses": [
+        2887,
+        1259
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2887,
+          "ord_2^ell": 39,
+          "ord_11": 962,
+          "gcd_phi_ordA": 3,
+          "period_L": 2886,
+          "newly_covered": 585,
+          "states_left": 117
+        },
+        {
+          "q": 1259,
+          "ord_2^ell": 34,
+          "ord_11": 1258,
+          "gcd_phi_ordA": 2,
+          "period_L": 49062,
+          "newly_covered": 1989,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "41": {
+      "ell": 41,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        2772780673787802226,
+        6825335826806778493,
+        10877890979825754760,
+        14930446132844731027,
+        18983001285863707294,
+        23035556438882683561,
+        27088111591901659828,
+        31140666744920636095,
+        35193221897939612362
+      ],
+      "c_period_L": 83886,
+      "c_classes": 2046,
+      "state_count": 18414,
+      "chosen_witnesses": [
+        2707,
+        2543
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2707,
+          "ord_2^ell": 66,
+          "ord_11": 902,
+          "gcd_phi_ordA": 6,
+          "period_L": 2706,
+          "newly_covered": 396,
+          "states_left": 198
+        },
+        {
+          "q": 2543,
+          "ord_2^ell": 31,
+          "ord_11": 1271,
+          "gcd_phi_ordA": 1,
+          "period_L": 83886,
+          "newly_covered": 6138,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    },
+    "43": {
+      "ell": 43,
+      "closed": true,
+      "replay_ok": true,
+      "hensel_classes_mod_3^ell": [
+        18983001285863707294,
+        55455997663034493697,
+        91928994040205280100,
+        128401990417376066503,
+        164874986794546852906,
+        201347983171717639309,
+        237820979548888425712,
+        274293975926059212115,
+        310766972303229998518
+      ],
+      "c_period_L": 1376,
+      "c_classes": 32,
+      "state_count": 288,
+      "chosen_witnesses": [
+        2753
+      ],
+      "greedy_rounds": [
+        {
+          "q": 2753,
+          "ord_2^ell": 32,
+          "ord_11": 1376,
+          "gcd_phi_ordA": 2,
+          "period_L": 1376,
+          "newly_covered": 288,
+          "states_left": 0
+        }
+      ],
+      "witness_set_kills_all_states": true
+    }
+  },
+  "all_requested_slices_closed": true,
+  "boundaries": [
+    "COMP certificate only; no Lean verification.",
+    "Covers the pure 2/3/11 residual shape; the good-prime ell-th-power factor of n-1 is not included in this automation.",
+    "Witness sets are produced per ell by greedy set cover; minimality is not claimed."
+  ],
+  "reproduce": "python scripts/s19_finite_state.py --out data/s19_finite_state.json"
+}
