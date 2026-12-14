@@ -140,4 +140,11 @@
   全称部分只能写成条件定理（S19_COMBINED_COVERAGE_PROOF.md）：救援引理仍 OPEN，不能记为已证；
   其 Kummer/理想展开与乘积符号路线见 S19_RESCUE_LEMMA.md，素数模数同余形式见
   S19_R1_CONGRUENCE.md；另试有限同余覆盖（S19_FINITE_CONGRUENCE_ATTEMPT.md），仍被
-  x≡0 mod ∏W 击穿。19 分支局部方法已基本穷尽，应考虑转 a=0 或 Lean。  大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。
+  x≡0 mod ∏W 击穿。19 分支局部方法已基本穷尽，已转 a=0。
+
+### a=0 分支：11-adic 刻画检查点（2026-12-14）
+- 见 A0_BRANCH.md。关键修正：a=0 时坏素数只剩 11，工具是 11-adic 而非 3-adic。
+  PAPER 定理 A0：b=v₁₁(n−1)≥2 ⇒ v₁₁(D_n)=b+1，ℓ 次幂 ⇒ b=ℓ−1，残余 11(n−1)=(11u)^ℓ
+  与 19 分支对偶。PAPER：b=1,ℓ=5 完全排除。
+- 仍 OPEN：b=ℓ−1 的 G^ℓ 抵消（同 19 分支）、b=1 其余 ℓ 的 Hensel 链、b=0（n−1=u^ℓ）无局部信息。
+  大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。

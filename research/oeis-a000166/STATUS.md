@@ -396,6 +396,18 @@ p\mid w\iff q=1.
 - 配合 R2-2（a=1）、P3-B/R2-1（a≥3），完整 3-adic 图景见笔记 §4；剩余开放：a=0 与
   a=2,n≡19 分支，均需 3-adic 以外的障碍。与五幂整除链同构。原题仍未解决。
 
+### a=0 分支：11-adic 刻画（2026-12-14）
+
+详见 [A0_BRANCH.md](A0_BRANCH.md)。脚本 `scripts/a0_branch.py`，数据 `data/a0_branch.json`。
+
+- **关键修正**：旧文档把 a=0 记为"v₃=0 无信息"只对 3-adic 成立。由全局归约 a=0 ⇒
+  \(n-1=u^\ell 11^b\)（坏素数只剩 11），真正起作用的是 11-adic。
+- **PAPER（定理 A0）**：\(b=v_{11}(n-1)\ge2\Rightarrow v_{11}(D_n)=b+1\)（P3-B/C 到任意 u 的推广，
+  1362 组 COMP 零失败）。ℓ 次幂必要条件 ⇒ \(b=\ell-1\)，残余 \(11(n-1)=(11u)^\ell\) 与 19 分支对偶。
+- **PAPER**：a=0,b=1,ℓ=5 被完全排除（\(u^5\bmod11\in\{1,10\}\)，4 非 5 次剩余 ⇒ \(v_{11}=2\)，
+  18181 组零例外）。其余 ℓ 存在无限 Hensel 链（ell=3 首达高度 v=2..6 于 u=1,5,38,1006,14316），
+  11-adic 单独不够；b=0（\(n-1=u^\ell\)）无局部赋值信息。均 OPEN。原题仍未解决。
+
 ### 19 分支：3-adic 定位 + 辅助素数排除（2026-12-13）
 
 详见 [S19_AUXILIARY.md](S19_AUXILIARY.md)。脚本 `scripts/s19_auxiliary.py`，数据 `data/s19_auxiliary.json`。
