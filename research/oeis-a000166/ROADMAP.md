@@ -139,5 +139,5 @@
   联合覆盖已做小范围 COMP 搜索（S19_COMBINED_WITNESS.md，x≤500，ℓ=7,11,13 零确定未覆盖），
   全称部分只能写成条件定理（S19_COMBINED_COVERAGE_PROOF.md）：救援引理仍 OPEN，不能记为已证；
   其 Kummer/理想展开与乘积符号路线见 S19_RESCUE_LEMMA.md，素数模数同余形式见
-  S19_R1_CONGRUENCE.md；两者均未闭合。
-  大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。
+  S19_R1_CONGRUENCE.md；另试有限同余覆盖（S19_FINITE_CONGRUENCE_ATTEMPT.md），仍被
+  x≡0 mod ∏W 击穿。19 分支局部方法已基本穷尽，应考虑转 a=0 或 Lean。  大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。

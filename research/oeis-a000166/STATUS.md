@@ -471,4 +471,7 @@ p\mid w\iff q=1.
   \(x\bmod\alpha_P\) 的控制，而 A=0 只给 \(x\bmod W_\ell\)，两者尚无法衔接；R1/R2 仍 OPEN。
 - R1 已写成素数模数同余形式：见 [S19_R1_CONGRUENCE.md](S19_R1_CONGRUENCE.md)。展开为有限域幂剩余符号
   的乘积；ℓ=11 时 r=727 对所有 x≤20000 的 A=0 候选给出非平凡局部因子，但乘积整体与非本原修正仍未证明。
+- 有限同余覆盖新思路记录：见 [S19_FINITE_CONGRUENCE_ATTEMPT.md](S19_FINITE_CONGRUENCE_ATTEMPT.md)。
+  两类见证都写成模 q 同余后，任意有限 W 都被 x≡0 mod ∏W 击穿；ℓ=11 的 r=727 虽满足局部非剩余条件，
+  但它是好素数，可被并入 G。没有可用坏素数 r≡1 modℓ，故仍无全称证明。
 
