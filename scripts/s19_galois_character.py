@@ -83,7 +83,33 @@ def self_check():
         for r in (0, 1, 7, q + 3):
             from common import D_mod
             assert tbl[r % (2 * q)] == D_mod(r % (2 * q), q)
-    return {"congruence": "PASS", "D_table": "PASS"}
+    return {"congruence": "PASS", "D_table": "PASS",
+            "counterexample": counterexample_check()}
+
+
+def counterexample_check():
+    """Verify the explicit failure of the primitive-divisor-only proposition.
+
+    ell=7, odd branch, Y/22=2 (so Y=44, A=2, t=1, G=1).  Phi_7(2)=127 and
+    ord_127(2)=7.  The fixed odd-branch residue a gives D_a mod 127 = 103,
+    which is a 7th-power residue; hence q=127 cannot witness this Y.
+    """
+    from common import D_mod
+    ell = 7
+    q = 127
+    parity = "odd_Age1"
+    a = fixed_a(ell, parity)
+    d = D_mod(a % (2 * q), q)
+    assert pow(2, ell, q) == 1 and pow(2, 1, q) != 1
+    assert (2 ** ell - 1) // (2 - 1) == q
+    assert d == 103
+    assert pow(d, (q - 1) // ell, q) == 1
+    Y = 44
+    n = 9 * Y ** ell // 11 + 1
+    assert n % q == a % q
+    assert D_mod(n % (2 * q), q) == d
+    return {"ell": 7, "Y": 44, "x": 2, "q": 127,
+            "D_a_mod_q": 103, "is_7th_power_residue": True}
 
 
 def build_data(ells, qmax):

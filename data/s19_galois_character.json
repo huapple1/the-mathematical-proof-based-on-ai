@@ -2,7 +2,15 @@
   "strategy": "fixed-integer power residue character: q primitive divisor of (Y/c)^ell-1 gives n == a mod q",
   "self_check": {
     "congruence": "PASS",
-    "D_table": "PASS"
+    "D_table": "PASS",
+    "counterexample": {
+      "ell": 7,
+      "Y": 44,
+      "x": 2,
+      "q": 127,
+      "D_a_mod_q": 103,
+      "is_7th_power_residue": true
+    }
   },
   "parameters": {
     "ells": [
