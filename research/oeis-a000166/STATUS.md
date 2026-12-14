@@ -465,5 +465,7 @@ p\mid w\iff q=1.
 - 这是 COMP 搜索，不是全称联合覆盖证明；大 q 快速判定仍开放。
 - 全称联合覆盖已写成条件定理：见 [S19_COMBINED_COVERAGE_PROOF.md](S19_COMBINED_COVERAGE_PROOF.md)。
   证明依赖"救援引理"（辅助见证全失效时，本原素因子中必有可用见证），该引理仍 OPEN；
-  因此不能把全称覆盖记为已证。
+  因此不能把全称覆盖记为已证。救援引理已展开为 Kummer/理想形式与乘积符号路线，见
+  [S19_RESCUE_LEMMA.md](S19_RESCUE_LEMMA.md)；仍 OPEN。ℓ=13,x=53 的大本原素因子
+  q=3297113 已直接验证为非剩余见证。
 

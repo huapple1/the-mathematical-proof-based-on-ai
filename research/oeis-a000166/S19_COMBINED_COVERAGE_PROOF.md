@@ -101,7 +101,9 @@ n\equiv a_P\pmod q,\qquad D_n\bmod q=D_{a_P}\bmod q.
   但仍没有任何定理保证；
 - Chebotarev 密度只说明好素数比例高，不能推出具体 \(x^\ell-1\) 的本原因子一定好；
 - 计算只支持小范围：见 [S19_COMBINED_WITNESS.md](S19_COMBINED_WITNESS.md)，
-  \(\ell=7,11,13,\ x\le500\) 以及 \(\ell=7,\ x\le2000\) 均无确定未覆盖状态。
+  \(\ell=7,11,13,\ x\le500\) 以及 \(\ell=7,\ x\le2000\) 均无确定未覆盖状态；
+- 救援引理的 Kummer/理想形式、乘积符号证明路线与真正缺口见
+  [S19_RESCUE_LEMMA.md](S19_RESCUE_LEMMA.md)。
 
 所以 Rescue 是真正的开放命题。若继续推进，必须证明它或找到反例。
 
