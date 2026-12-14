@@ -140,11 +140,13 @@ n-1=2^{\ell A}\cdot9\cdot11^c\cdot G^\ell
 
 1. 含 \(G^\ell\) 的闭合若坚持剩余见证，必须寻找/证明存在坏的辅助素数
    \(q\equiv1\pmod\ell\)（目前搜索范围内不存在）；或改用不依赖 \(q\nmid G\) 的新障碍。
-2. 本结果是无 \(G\) 情形的逐切片 COMP 证书，不是对所有奇素数 \(\ell\) 的统一定理。
-3. 贪心见证集不保证最小，也未证明对任意更大的 \(\ell\) 一定能在给定 \(qmax\) 内闭合。
-4. 无 Lean 验证；原题 A000166 仍未解决。
+2. "用 \(n\) 自身做模数"的补救路线已核查并失败：范式成立，但模 \(n\) 条件塌回
+   \(D_n\equiv(-1)^n\pmod n\)，见 [SELF_MODULUS_ATTEMPT.md](SELF_MODULUS_ATTEMPT.md)。
+3. 本结果是无 \(G\) 情形的逐切片 COMP 证书，不是对所有奇素数 \(\ell\) 的统一定理。
+4. 贪心见证集不保证最小，也未证明对任意更大的 \(\ell\) 一定能在给定 \(qmax\) 内闭合。
+5. 无 Lean 验证；原题 A000166 仍未解决。
 
-## 5. 复现
+## 6. 复现
 
 ```bash
 python scripts/s19_finite_state.py --self-check
