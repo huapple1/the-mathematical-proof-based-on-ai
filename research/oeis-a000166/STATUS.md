@@ -469,4 +469,6 @@ p\mid w\iff q=1.
   [S19_RESCUE_LEMMA.md](S19_RESCUE_LEMMA.md)；仍 OPEN。ℓ=13,x=53 的大本原素因子
   q=3297113 已直接验证为非剩余见证。R1/R2 正面尝试见同文 §10：互反律把 R1 化为
   \(x\bmod\alpha_P\) 的控制，而 A=0 只给 \(x\bmod W_\ell\)，两者尚无法衔接；R1/R2 仍 OPEN。
+- R1 已写成素数模数同余形式：见 [S19_R1_CONGRUENCE.md](S19_R1_CONGRUENCE.md)。展开为有限域幂剩余符号
+  的乘积；ℓ=11 时 r=727 对所有 x≤20000 的 A=0 候选给出非平凡局部因子，但乘积整体与非本原修正仍未证明。
 
