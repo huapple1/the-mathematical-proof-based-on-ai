@@ -137,4 +137,5 @@
   见证条件变为固定整数 \(D_a\) 的 Kummer/Frobenius 字符（s19_galois_character.py）。
   第二关强形式已被 ℓ=7,Y=44,q=127 反例否证，本原素因子路线不能单独闭合 19 分支。
   联合覆盖已做小范围 COMP 搜索（S19_COMBINED_WITNESS.md，x≤500，ℓ=7,11,13 零确定未覆盖），
-  但全称证明仍 OPEN。大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。
+  全称部分只能写成条件定理（S19_COMBINED_COVERAGE_PROOF.md）：救援引理仍 OPEN，不能记为已证。
+  大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean 也开放。原题仍未解决。
