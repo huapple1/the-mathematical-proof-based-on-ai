@@ -146,3 +146,67 @@ python scripts/s19_combined_witness.py --self-check
 python scripts/s19_combined_witness.py --ells 7,11,13 --xmax 500 \
   --out data/s19_combined_witness.json
 ```
+
+## 10. R1/R2 的直接尝试与失败点
+
+本节记录对 R1/R2 的正面尝试。结论：**没证出来，而且能说清为什么现有材料不够。**
+
+### 10.1 R1 的精确符号版本
+
+令
+\[
+\mathfrak b=\prod_{\mathfrak p\ {\rm prim}}\mathfrak p^{v_\mathfrak p(x-\zeta_\ell)}
+\]
+为 \((x-\zeta_\ell)\) 的本原部分。R1 的最强可用形式是
+\[
+\left(\frac{\alpha_P}{\mathfrak b}\right)_\ell\ne1. \tag{R1'}
+\]
+若 (R1') 成立，则 \(\mathfrak b\) 中至少有一个素理想在 \(L_P/K\) 中不完全分裂，故 B=1，R2 成立。
+
+### 10.2 互反律把 R1' 变成什么
+
+Kummer 互反律给出（忽略一个只依赖 \(\ell,\alpha_P\) 的单位因子，固定后可并入符号）
+\[
+\left(\frac{\alpha_P}{\mathfrak b}\right)_\ell
+=
+\left(\frac{\mathfrak b}{\alpha_P}\right)_\ell.
+\]
+右边只取决于 \(x-\zeta_\ell\) 在 \(\alpha_P=D_{a_P}\) 上方的剩余类。
+
+这正是卡点：辅助失效条件 \(A_\ell(x,P)=0\) 只控制 \(x\bmod q\)（\(q\in W_\ell\)），
+而 R1' 需要控制 \(x\bmod\alpha_P\)。两者的模数没有已知包含关系。
+所以从 \(A_\ell=0\) 推不出 (R1')。
+
+### 10.3 为什么 Chebotarev 不能替代
+
+Chebotarev 只说明在素数集合中，\(L_P/K\) 非分裂素数密度为正。
+R2 需要的是：对某个**具体整数** \(\Phi_\ell(x)\)，其本原素因子中必有一个落在该正密度集合。
+这是"多项式值的 Frobenius 支撑"问题，不是渐近分布问题。正密度不能推出单个值的好素因子存在。
+
+### 10.4 已做的直接搜索
+
+对 \(x\le20000\) 先筛出 \(A_\ell(x,P)=0\) 的候选，再尝试用好素数阶条件
+\(\operatorname{ord}_q(x)=\ell\) 直接确认 R2：
+
+| ℓ | A=0 候选 | 小 q 已救 | 未决 |
+|---:|---:|---:|---:|
+| 7 | 1 | 0 | 1（x=5307，偶分支） |
+| 11 | 26 | 15 | 11 |
+| 13 | 7 | 4 | 3（含 x=53，已由 q=3297113 直接救回） |
+
+未决样例需要分解很大的 \(\Phi_\ell(x)\) 或判定大 \(q\) 的 Kummer 符号；这不改变理论缺口。
+
+### 10.5 可行但尚未完成的路线
+
+要把 R1/R2 变成定理，必须补以下之一：
+
+1. **R1' 的直接计算**：对固定 \(\ell\) 计算 \(\alpha_P=D_{a_P}\) 在 \(K\) 中的分解，
+   得到 \(L_P/K\) 的导子与 Artin 符号的有限模数 \(M_\ell\)。若能证明
+   \(A_\ell=0\Rightarrow x-\zeta_\ell\) 在 \(M_\ell\) 上的 Artin 符号非平凡，则 R1' 成立。
+   当前无法分解 \(\alpha_P\)，这条路线尚未打通。
+2. **R2 的逆否形式**：假设 \(\mathfrak b\) 全分裂，推出某个 \(q\in W_\ell\) 见证。
+   这要求把"全分裂"转成 \(x\bmod q\) 的限制，仍未做到。
+3. **找到反例**：若存在 \(A_\ell=0\) 且所有本原素因子均完全分裂的 \(x\)，R2 为假，
+   联合覆盖路线应放弃。小范围未找到，但不是证明。
+
+**当前不能把 R1/R2 记为已证。**
