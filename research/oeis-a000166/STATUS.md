@@ -437,7 +437,10 @@ p\mid w\iff q=1.
 - **PAPER（负面）**：残余范式 \(C_n=3^{\ell-2}11Z^\ell\) 成立，但由此得到的模 \(n\)
   条件与 \(9Y^\ell=11(n-1)\) 相乘后正好回到 \(D_n\equiv(-1)^n\pmod n\)，是恒等式，
   不构成新障碍。
-- **修正方向（OPEN）**：改用 \(Y^\ell-1\) 的本原素因子；它保证不整除 \(G\)，且
-  \(n\equiv20\cdot11^{-1}\pmod q\)。初检显示不是所有 \(q\equiv1\pmod\ell\) 都满足
-  非剩余条件（ℓ=7 时 203 个候选中 25 个失败），需证明任意 \(Y\) 的本原因子中至少有一个可用。
+- **修正方向（已展开，仍 OPEN）**：详见 [S19_PRIMITIVE_WITNESS.md](S19_PRIMITIVE_WITNESS.md)。
+  脚本 `scripts/s19_primitive_witness.py`，数据 `data/s19_primitive_witness.json`。
+  \(Y^\ell-1\) 的本原素因子 \(q\) 满足 \(q\nmid Y\Rightarrow q\nmid G\) 且
+  \(n\equiv20\cdot11^{-1}\pmod q\)。\(q<10^5\) 分类显示大多数 \(q\equiv1\pmod\ell\)
+  是非剩余见证，但失败集非空（ℓ=7：219/1593 失败；ℓ=13：60/798 失败）。
+  核心开放命题：任意残余 \(Y\) 的本原素因子中至少有一个不在失败集。
 

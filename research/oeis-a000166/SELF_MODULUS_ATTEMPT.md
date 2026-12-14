@@ -82,6 +82,8 @@ D_n\equiv(-1)^n\pmod n,
 
 ## 4. 修正方向：\(Y^\ell-1\) 的本原素因子（OPEN）
 
+详细展开见 [S19_PRIMITIVE_WITNESS.md](S19_PRIMITIVE_WITNESS.md)。简述如下。
+
 一个真正绕开 \(G\) 的候选来源不是辅助素数表，而是由 \(n\) 自己生成的本原素数：
 
 取 \(q\) 为 \(Y^\ell-1\) 的本原素因子。则
