@@ -443,4 +443,10 @@ p\mid w\iff q=1.
   \(n\equiv20\cdot11^{-1}\pmod q\)。\(q<10^5\) 分类显示大多数 \(q\equiv1\pmod\ell\)
   是非剩余见证，但失败集非空（ℓ=7：219/1593 失败；ℓ=13：60/798 失败）。
   核心开放命题：任意残余 \(Y\) 的本原素因子中至少有一个不在失败集。
+- **第一关完成（2026-12-14）**：按奇偶取 \(c=11,22\)，本原素因子来自
+  \((Y/c)^\ell-1\)，使 \(n\bmod q\) 等于固定整数 \(a_e=9\cdot11^{\ell-1}+1\) 或
+  \(a_o=9\cdot2^\ell11^{\ell-1}+1\)。见证条件是固定 \(D_a\) 的 ℓ 次幂剩余符号，
+  即 Kummer 扩张 \(K(D_a^{1/\ell})/K\) 的 Frobenius 字符。脚本
+  `scripts/s19_galois_character.py`，数据 `data/s19_galois_character.json`。
+  剩余开放：证明 \(\Phi_\ell(Y/c)\) 的本原素因子不全落在该扩张的完全分裂 Frobenius 类。
 

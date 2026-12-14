@@ -133,5 +133,6 @@
   ℓ 次幂因子纳入重跑，得到结构性负面结果：好素数见证会被 G 抵消，搜索范围内无坏素数见证，
   故有限见证集路线受阻（见 S19_FINITE_STATE.md §4）。随后核查"模 n 自见证"：
   范式成立但同余塌回基本恒等式，不能用（SELF_MODULUS_ATTEMPT.md）。\(Y^\ell-1\) 本原素因子
-  路线已展开并分类候选 q（S19_PRIMITIVE_WITNESS.md），但"任意 Y 必有可用本原因子"仍 OPEN；
-  需处理大 q 下 \(D_{20/11}\bmod q\) 的快速算法。全称 ℓ 与 Lean 形式化仍开放。原题仍未解决。
+  路线已展开并分类候选 q（S19_PRIMITIVE_WITNESS.md）。第一关已完成：按奇偶取 c=11,22，
+  见证条件变为固定整数 \(D_a\) 的 Kummer/Frobenius 字符（s19_galois_character.py）。
+  剩余开放："任意 Y 必有可用本原因子"、大 q 快速算法、Y=c 边界、全称 ℓ 与 Lean。原题仍未解决。
